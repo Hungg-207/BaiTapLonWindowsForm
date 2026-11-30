@@ -1,6 +1,6 @@
 ﻿namespace frmMenu
 {
-    partial class frmThemNhanVien
+    partial class frmQuanLyNhanVien
     {
         /// <summary>
         /// Required designer variable.
@@ -30,6 +30,8 @@
         {
             this.lblTitle = new System.Windows.Forms.Label();
             this.grbQuanLy = new System.Windows.Forms.GroupBox();
+            this.btnXoa = new System.Windows.Forms.Button();
+            this.btnSua = new System.Windows.Forms.Button();
             this.btnLamMoi = new System.Windows.Forms.Button();
             this.btnThoat = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
@@ -93,6 +95,8 @@
             // grbQuanLy
             // 
             this.grbQuanLy.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.grbQuanLy.Controls.Add(this.btnXoa);
+            this.grbQuanLy.Controls.Add(this.btnSua);
             this.grbQuanLy.Controls.Add(this.btnLamMoi);
             this.grbQuanLy.Controls.Add(this.btnThoat);
             this.grbQuanLy.Controls.Add(this.btnAdd);
@@ -130,13 +134,33 @@
             this.grbQuanLy.Text = "Thông Tin Nhân Viên";
             this.grbQuanLy.Enter += new System.EventHandler(this.grbQuanLy_Enter);
             // 
+            // btnXoa
+            // 
+            this.btnXoa.Location = new System.Drawing.Point(733, 285);
+            this.btnXoa.Name = "btnXoa";
+            this.btnXoa.Size = new System.Drawing.Size(108, 30);
+            this.btnXoa.TabIndex = 15;
+            this.btnXoa.Text = "Xóa";
+            this.btnXoa.UseVisualStyleBackColor = true;
+            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
+            // 
+            // btnSua
+            // 
+            this.btnSua.Location = new System.Drawing.Point(619, 285);
+            this.btnSua.Name = "btnSua";
+            this.btnSua.Size = new System.Drawing.Size(108, 30);
+            this.btnSua.TabIndex = 14;
+            this.btnSua.Text = "Sửa";
+            this.btnSua.UseVisualStyleBackColor = true;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
+            // 
             // btnLamMoi
             // 
-            this.btnLamMoi.Location = new System.Drawing.Point(733, 285);
+            this.btnLamMoi.Location = new System.Drawing.Point(847, 285);
             this.btnLamMoi.Name = "btnLamMoi";
             this.btnLamMoi.Size = new System.Drawing.Size(108, 30);
-            this.btnLamMoi.TabIndex = 33;
-            this.btnLamMoi.Text = "Lam Moi";
+            this.btnLamMoi.TabIndex = 16;
+            this.btnLamMoi.Text = "Làm mới";
             this.btnLamMoi.UseVisualStyleBackColor = true;
             this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
             // 
@@ -145,17 +169,17 @@
             this.btnThoat.Location = new System.Drawing.Point(961, 285);
             this.btnThoat.Name = "btnThoat";
             this.btnThoat.Size = new System.Drawing.Size(108, 30);
-            this.btnThoat.TabIndex = 32;
+            this.btnThoat.TabIndex = 17;
             this.btnThoat.Text = "Thoát";
             this.btnThoat.UseVisualStyleBackColor = true;
             this.btnThoat.Click += new System.EventHandler(this.btnThoat_Click);
             // 
             // btnAdd
             // 
-            this.btnAdd.Location = new System.Drawing.Point(847, 285);
+            this.btnAdd.Location = new System.Drawing.Point(505, 285);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(108, 30);
-            this.btnAdd.TabIndex = 31;
+            this.btnAdd.TabIndex = 13;
             this.btnAdd.Text = "Thêm";
             this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
@@ -166,7 +190,7 @@
             this.txtTienluong.Location = new System.Drawing.Point(777, 133);
             this.txtTienluong.Name = "txtTienluong";
             this.txtTienluong.Size = new System.Drawing.Size(293, 28);
-            this.txtTienluong.TabIndex = 30;
+            this.txtTienluong.TabIndex = 9;
             this.txtTienluong.TextChanged += new System.EventHandler(this.txtTienluong_TextChanged);
             // 
             // cbbPer
@@ -174,12 +198,13 @@
             this.cbbPer.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.cbbPer.FormattingEnabled = true;
             this.cbbPer.Items.AddRange(new object[] {
+            "Admin",
             "Quản Lý",
             "Nhân Viên"});
             this.cbbPer.Location = new System.Drawing.Point(777, 235);
             this.cbbPer.Name = "cbbPer";
             this.cbbPer.Size = new System.Drawing.Size(293, 30);
-            this.cbbPer.TabIndex = 29;
+            this.cbbPer.TabIndex = 12;
             this.cbbPer.SelectedIndexChanged += new System.EventHandler(this.cbbPer_SelectedIndexChanged);
             // 
             // cbbChucvu
@@ -202,7 +227,7 @@
             this.cbbChucvu.Location = new System.Drawing.Point(777, 97);
             this.cbbChucvu.Name = "cbbChucvu";
             this.cbbChucvu.Size = new System.Drawing.Size(293, 30);
-            this.cbbChucvu.TabIndex = 27;
+            this.cbbChucvu.TabIndex = 8;
             this.cbbChucvu.SelectedIndexChanged += new System.EventHandler(this.cbbChucvu_SelectedIndexChanged);
             // 
             // dateNgaylam
@@ -211,7 +236,7 @@
             this.dateNgaylam.Location = new System.Drawing.Point(777, 63);
             this.dateNgaylam.Name = "dateNgaylam";
             this.dateNgaylam.Size = new System.Drawing.Size(293, 28);
-            this.dateNgaylam.TabIndex = 26;
+            this.dateNgaylam.TabIndex = 7;
             this.dateNgaylam.ValueChanged += new System.EventHandler(this.dateNgaylam_ValueChanged);
             // 
             // dateNgaysinh
@@ -220,7 +245,7 @@
             this.dateNgaysinh.Location = new System.Drawing.Point(256, 165);
             this.dateNgaysinh.Name = "dateNgaysinh";
             this.dateNgaysinh.Size = new System.Drawing.Size(293, 28);
-            this.dateNgaysinh.TabIndex = 25;
+            this.dateNgaysinh.TabIndex = 4;
             this.dateNgaysinh.ValueChanged += new System.EventHandler(this.dateNgaysinh_ValueChanged);
             // 
             // cbbGioitinh
@@ -233,7 +258,7 @@
             this.cbbGioitinh.Location = new System.Drawing.Point(256, 130);
             this.cbbGioitinh.Name = "cbbGioitinh";
             this.cbbGioitinh.Size = new System.Drawing.Size(293, 30);
-            this.cbbGioitinh.TabIndex = 24;
+            this.cbbGioitinh.TabIndex = 3;
             this.cbbGioitinh.SelectedIndexChanged += new System.EventHandler(this.cbbGioitinh_SelectedIndexChanged);
             // 
             // txtHoten
@@ -242,7 +267,7 @@
             this.txtHoten.Location = new System.Drawing.Point(256, 97);
             this.txtHoten.Name = "txtHoten";
             this.txtHoten.Size = new System.Drawing.Size(293, 28);
-            this.txtHoten.TabIndex = 23;
+            this.txtHoten.TabIndex = 2;
             this.txtHoten.TextChanged += new System.EventHandler(this.txtHoten_TextChanged);
             // 
             // txtDiachi
@@ -251,7 +276,7 @@
             this.txtDiachi.Location = new System.Drawing.Point(256, 201);
             this.txtDiachi.Name = "txtDiachi";
             this.txtDiachi.Size = new System.Drawing.Size(293, 28);
-            this.txtDiachi.TabIndex = 20;
+            this.txtDiachi.TabIndex = 5;
             this.txtDiachi.TextChanged += new System.EventHandler(this.txtDiachi_TextChanged);
             // 
             // txtSodt
@@ -260,7 +285,7 @@
             this.txtSodt.Location = new System.Drawing.Point(256, 237);
             this.txtSodt.Name = "txtSodt";
             this.txtSodt.Size = new System.Drawing.Size(293, 28);
-            this.txtSodt.TabIndex = 19;
+            this.txtSodt.TabIndex = 6;
             this.txtSodt.TextChanged += new System.EventHandler(this.txtSodt_TextChanged);
             // 
             // txtPass
@@ -269,7 +294,7 @@
             this.txtPass.Location = new System.Drawing.Point(777, 201);
             this.txtPass.Name = "txtPass";
             this.txtPass.Size = new System.Drawing.Size(293, 28);
-            this.txtPass.TabIndex = 18;
+            this.txtPass.TabIndex = 11;
             this.txtPass.TextChanged += new System.EventHandler(this.txtPass_TextChanged);
             // 
             // txtUser
@@ -278,7 +303,7 @@
             this.txtUser.Location = new System.Drawing.Point(777, 167);
             this.txtUser.Name = "txtUser";
             this.txtUser.Size = new System.Drawing.Size(293, 28);
-            this.txtUser.TabIndex = 17;
+            this.txtUser.TabIndex = 10;
             this.txtUser.TextChanged += new System.EventHandler(this.txtUser_TextChanged);
             // 
             // txtMaNV
@@ -287,7 +312,7 @@
             this.txtMaNV.Location = new System.Drawing.Point(256, 63);
             this.txtMaNV.Name = "txtMaNV";
             this.txtMaNV.Size = new System.Drawing.Size(293, 28);
-            this.txtMaNV.TabIndex = 12;
+            this.txtMaNV.TabIndex = 1;
             this.txtMaNV.TextChanged += new System.EventHandler(this.txtMaNV_TextChanged);
             // 
             // lblPer
@@ -458,7 +483,7 @@
             this.dataDsnv.RowHeadersWidth = 45;
             this.dataDsnv.Size = new System.Drawing.Size(1173, 484);
             this.dataDsnv.TabIndex = 0;
-            this.dataDsnv.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataGridView1_CellContentClick);
+            this.dataDsnv.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataDsnv_CellClick);
             // 
             // colManv
             // 
@@ -532,7 +557,7 @@
             this.Column11.MinimumWidth = 6;
             this.Column11.Name = "Column11";
             // 
-            // frmThemNhanVien
+            // frmQuanLyNhanVien
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
@@ -542,7 +567,7 @@
             this.Controls.Add(this.lblTitle);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
-            this.Name = "frmThemNhanVien";
+            this.Name = "frmQuanLyNhanVien";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Thêm Nhân Viên";
             this.Load += new System.EventHandler(this.frmThemNhanVien_Load);
@@ -599,5 +624,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column11;
         private System.Windows.Forms.Button btnAdd;
         private System.Windows.Forms.Button btnLamMoi;
+        private System.Windows.Forms.Button btnXoa;
+        private System.Windows.Forms.Button btnSua;
     }
 }

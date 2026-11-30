@@ -44,14 +44,6 @@
             this.lblRank = new System.Windows.Forms.Label();
             this.grbDsNV = new System.Windows.Forms.GroupBox();
             this.dataDskh = new System.Windows.Forms.DataGridView();
-            this.lblDt = new System.Windows.Forms.Label();
-            this.lblDiachi = new System.Windows.Forms.Label();
-            this.lblNgaysinh = new System.Windows.Forms.Label();
-            this.lblGioitinh = new System.Windows.Forms.Label();
-            this.lblHoten = new System.Windows.Forms.Label();
-            this.lblMaNv = new System.Windows.Forms.Label();
-            this.grbQuanLy = new System.Windows.Forms.GroupBox();
-            this.lblTitle = new System.Windows.Forms.Label();
             this.colManv = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -61,6 +53,17 @@
             this.Column7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column9 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Column10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.lblDt = new System.Windows.Forms.Label();
+            this.lblDiachi = new System.Windows.Forms.Label();
+            this.lblNgaysinh = new System.Windows.Forms.Label();
+            this.lblGioitinh = new System.Windows.Forms.Label();
+            this.lblHoten = new System.Windows.Forms.Label();
+            this.lblMaNv = new System.Windows.Forms.Label();
+            this.grbQuanLy = new System.Windows.Forms.GroupBox();
+            this.btnLammoi = new System.Windows.Forms.Button();
+            this.btnXoa = new System.Windows.Forms.Button();
+            this.btnSua = new System.Windows.Forms.Button();
+            this.lblTitle = new System.Windows.Forms.Label();
             this.grbDsNV.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataDskh)).BeginInit();
             this.grbQuanLy.SuspendLayout();
@@ -78,7 +81,7 @@
             // 
             // btnAdd
             // 
-            this.btnAdd.Location = new System.Drawing.Point(847, 285);
+            this.btnAdd.Location = new System.Drawing.Point(505, 285);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(108, 30);
             this.btnAdd.TabIndex = 31;
@@ -117,7 +120,8 @@
             this.cbbGioitinh.FormattingEnabled = true;
             this.cbbGioitinh.Items.AddRange(new object[] {
             "Nam",
-            "Nữ"});
+            "Nữ",
+            "FemBoy"});
             this.cbbGioitinh.Location = new System.Drawing.Point(256, 130);
             this.cbbGioitinh.Name = "cbbGioitinh";
             this.cbbGioitinh.Size = new System.Drawing.Size(293, 30);
@@ -233,6 +237,61 @@
             this.dataDskh.RowHeadersWidth = 45;
             this.dataDskh.Size = new System.Drawing.Size(1173, 484);
             this.dataDskh.TabIndex = 0;
+            this.dataDskh.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataDskh_CellClick);
+            // 
+            // colManv
+            // 
+            this.colManv.HeaderText = "Mã Khách Hàng";
+            this.colManv.MinimumWidth = 6;
+            this.colManv.Name = "colManv";
+            // 
+            // Column1
+            // 
+            this.Column1.HeaderText = "Họ Tên";
+            this.Column1.MinimumWidth = 6;
+            this.Column1.Name = "Column1";
+            // 
+            // Column2
+            // 
+            this.Column2.HeaderText = "Giới Tính";
+            this.Column2.MinimumWidth = 6;
+            this.Column2.Name = "Column2";
+            // 
+            // Column3
+            // 
+            this.Column3.HeaderText = "Ngày Sinh";
+            this.Column3.MinimumWidth = 6;
+            this.Column3.Name = "Column3";
+            // 
+            // Column4
+            // 
+            this.Column4.HeaderText = "Địa Chỉ";
+            this.Column4.MinimumWidth = 6;
+            this.Column4.Name = "Column4";
+            // 
+            // Column5
+            // 
+            this.Column5.HeaderText = "Điện Thoại";
+            this.Column5.MinimumWidth = 6;
+            this.Column5.Name = "Column5";
+            // 
+            // Column7
+            // 
+            this.Column7.HeaderText = "Cấp Bậc";
+            this.Column7.MinimumWidth = 6;
+            this.Column7.Name = "Column7";
+            // 
+            // Column9
+            // 
+            this.Column9.HeaderText = "Tên Đăng Nhập";
+            this.Column9.MinimumWidth = 6;
+            this.Column9.Name = "Column9";
+            // 
+            // Column10
+            // 
+            this.Column10.HeaderText = "Mật Khẩu";
+            this.Column10.MinimumWidth = 6;
+            this.Column10.Name = "Column10";
             // 
             // lblDt
             // 
@@ -297,6 +356,9 @@
             // grbQuanLy
             // 
             this.grbQuanLy.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.grbQuanLy.Controls.Add(this.btnLammoi);
+            this.grbQuanLy.Controls.Add(this.btnXoa);
+            this.grbQuanLy.Controls.Add(this.btnSua);
             this.grbQuanLy.Controls.Add(this.btnThoat);
             this.grbQuanLy.Controls.Add(this.btnAdd);
             this.grbQuanLy.Controls.Add(this.cbbCapbac);
@@ -326,6 +388,36 @@
             this.grbQuanLy.TabStop = false;
             this.grbQuanLy.Text = "Thông Tin Nhân Viên";
             // 
+            // btnLammoi
+            // 
+            this.btnLammoi.Location = new System.Drawing.Point(847, 285);
+            this.btnLammoi.Name = "btnLammoi";
+            this.btnLammoi.Size = new System.Drawing.Size(108, 30);
+            this.btnLammoi.TabIndex = 35;
+            this.btnLammoi.Text = "Làm mới";
+            this.btnLammoi.UseVisualStyleBackColor = true;
+            this.btnLammoi.Click += new System.EventHandler(this.btnLammoi_Click);
+            // 
+            // btnXoa
+            // 
+            this.btnXoa.Location = new System.Drawing.Point(733, 285);
+            this.btnXoa.Name = "btnXoa";
+            this.btnXoa.Size = new System.Drawing.Size(108, 30);
+            this.btnXoa.TabIndex = 34;
+            this.btnXoa.Text = "Xóa";
+            this.btnXoa.UseVisualStyleBackColor = true;
+            this.btnXoa.Click += new System.EventHandler(this.btnXoa_Click);
+            // 
+            // btnSua
+            // 
+            this.btnSua.Location = new System.Drawing.Point(619, 285);
+            this.btnSua.Name = "btnSua";
+            this.btnSua.Size = new System.Drawing.Size(108, 30);
+            this.btnSua.TabIndex = 33;
+            this.btnSua.Text = "Sửa";
+            this.btnSua.UseVisualStyleBackColor = true;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
+            // 
             // lblTitle
             // 
             this.lblTitle.BackColor = System.Drawing.SystemColors.ActiveCaption;
@@ -338,60 +430,6 @@
             this.lblTitle.TabIndex = 3;
             this.lblTitle.Text = "QUẢN LÝ KHÁCH HÀNG";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
-            // 
-            // colManv
-            // 
-            this.colManv.HeaderText = "Mã Khách Hàng";
-            this.colManv.MinimumWidth = 6;
-            this.colManv.Name = "colManv";
-            // 
-            // Column1
-            // 
-            this.Column1.HeaderText = "Họ Tên";
-            this.Column1.MinimumWidth = 6;
-            this.Column1.Name = "Column1";
-            // 
-            // Column2
-            // 
-            this.Column2.HeaderText = "Giới Tính";
-            this.Column2.MinimumWidth = 6;
-            this.Column2.Name = "Column2";
-            // 
-            // Column3
-            // 
-            this.Column3.HeaderText = "Ngày Sinh";
-            this.Column3.MinimumWidth = 6;
-            this.Column3.Name = "Column3";
-            // 
-            // Column4
-            // 
-            this.Column4.HeaderText = "Địa Chỉ";
-            this.Column4.MinimumWidth = 6;
-            this.Column4.Name = "Column4";
-            // 
-            // Column5
-            // 
-            this.Column5.HeaderText = "Điện Thoại";
-            this.Column5.MinimumWidth = 6;
-            this.Column5.Name = "Column5";
-            // 
-            // Column7
-            // 
-            this.Column7.HeaderText = "Cấp Bậc";
-            this.Column7.MinimumWidth = 6;
-            this.Column7.Name = "Column7";
-            // 
-            // Column9
-            // 
-            this.Column9.HeaderText = "Tên Đăng Nhập";
-            this.Column9.MinimumWidth = 6;
-            this.Column9.Name = "Column9";
-            // 
-            // Column10
-            // 
-            this.Column10.HeaderText = "Mật Khẩu";
-            this.Column10.MinimumWidth = 6;
-            this.Column10.Name = "Column10";
             // 
             // frmQuanLyKhachHang
             // 
@@ -448,5 +486,8 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column7;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column9;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column10;
+        private System.Windows.Forms.Button btnLammoi;
+        private System.Windows.Forms.Button btnXoa;
+        private System.Windows.Forms.Button btnSua;
     }
 }

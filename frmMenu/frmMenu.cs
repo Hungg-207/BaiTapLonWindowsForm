@@ -38,12 +38,13 @@ namespace frmMenu
 
         private void quảnLýNhânViênToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            
+            frmQuanLyNhanVien frm = new frmQuanLyNhanVien();
+            frm.ShowDialog();
         }
 
         private void thêmNhânViênToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmThemNhanVien frm = new frmThemNhanVien();
+            frmQuanLyNhanVien frm = new frmQuanLyNhanVien();
             frm.ShowDialog();
             
         }
@@ -65,33 +66,15 @@ namespace frmMenu
             frm.ShowDialog();
         }
 
-        private void sửaNhânViênToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            frmSuaNhanVien frm = new frmSuaNhanVien();
-            frm.ShowDialog();
-        }
-
-        private void xóaNhânViênToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            frmXoaNhanVien frm = new frmXoaNhanVien();
-            frm.ShowDialog();
-        }
-
-        private void sửaThôngTinKháchHàngToolStripMenuItem_Click(object sender, EventArgs e)
-        {
-            frmSuaKhachHang frm = new frmSuaKhachHang();
-            frm.ShowDialog();
-        }
-
         private void thêmKháchHàngToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmQuanLyKhachHang frm = new frmQuanLyKhachHang();
             frm.ShowDialog();
         }
 
-        private void xóaThôngTinKháchHàngToolStripMenuItem_Click(object sender, EventArgs e)
+        private void quảnLýKháchHàngToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            frmXoaKhachHang frm = new frmXoaKhachHang();
+            frmQuanLyKhachHang frm = new frmQuanLyKhachHang();
             frm.ShowDialog();
         }
     }

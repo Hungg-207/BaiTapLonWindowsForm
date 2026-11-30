@@ -123,6 +123,7 @@
             this.txtPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.26415F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.txtPass.Location = new System.Drawing.Point(64, 189);
             this.txtPass.Name = "txtPass";
+            this.txtPass.PasswordChar = '*';
             this.txtPass.Size = new System.Drawing.Size(261, 31);
             this.txtPass.TabIndex = 7;
             // 
@@ -143,7 +144,7 @@
             this.panelLogin.Controls.Add(this.lblPass);
             this.panelLogin.Controls.Add(this.lblUser);
             this.panelLogin.Controls.Add(this.lblTitle);
-            this.panelLogin.Location = new System.Drawing.Point(582, 135);
+            this.panelLogin.Location = new System.Drawing.Point(410, 214);
             this.panelLogin.Name = "panelLogin";
             this.panelLogin.Size = new System.Drawing.Size(387, 293);
             this.panelLogin.TabIndex = 8;
@@ -156,7 +157,7 @@
             this.pictureBoxBg.Dock = System.Windows.Forms.DockStyle.Fill;
             this.pictureBoxBg.Location = new System.Drawing.Point(0, 0);
             this.pictureBoxBg.Name = "pictureBoxBg";
-            this.pictureBoxBg.Size = new System.Drawing.Size(1009, 475);
+            this.pictureBoxBg.Size = new System.Drawing.Size(1185, 651);
             this.pictureBoxBg.TabIndex = 9;
             this.pictureBoxBg.TabStop = false;
             // 
@@ -166,7 +167,7 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ActiveCaption;
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1009, 475);
+            this.ClientSize = new System.Drawing.Size(1185, 651);
             this.Controls.Add(this.panelLogin);
             this.Controls.Add(this.pictureBoxBg);
             this.DoubleBuffered = true;

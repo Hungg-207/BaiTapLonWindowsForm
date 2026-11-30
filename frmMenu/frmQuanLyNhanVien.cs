@@ -11,9 +11,9 @@ using System.Windows.Forms;
 
 namespace frmMenu
 {
-    public partial class frmThemNhanVien : Form
+    public partial class frmQuanLyNhanVien : Form
     {
-        public frmThemNhanVien()
+        public frmQuanLyNhanVien()
         {
             InitializeComponent();
         }
@@ -93,7 +93,7 @@ namespace frmMenu
         {
             if (MessageBox.Show("Bạn có chắc chắn muốn thoát?", "Xác nhận", MessageBoxButtons.YesNo, MessageBoxIcon.Question) == DialogResult.Yes)
             {
-                this.Hide();
+                Close();
             }
         }
 
@@ -297,7 +297,159 @@ namespace frmMenu
 
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
+            txtMaNV.ReadOnly = false;
+            txtMaNV.Clear();
+            txtHoten.Clear();
+            txtDiachi.Clear();
+            txtSodt.Clear();
+            txtTienluong.Clear();
+            txtUser.Clear();
+            txtPass.Clear();
+            cbbGioitinh.SelectedIndex = -1;
+            cbbChucvu.SelectedIndex = -1;
+            cbbPer.SelectedIndex = -1;
+            dateNgaysinh.Value = DateTime.Today;
+            dateNgaylam.Value = DateTime.Today;
             frmThemNhanVien_Load(this, EventArgs.Empty);
+        }
+
+        private void btnSua_Click(object sender, EventArgs e)
+        {
+            if (string.IsNullOrWhiteSpace(txtMaNV.Text) || string.IsNullOrWhiteSpace(txtHoten.Text))
+            {
+                MessageBox.Show("Vui lòng chọn nhân viên và nhập Họ tên.");
+                return;
+            }
+
+            // Lọc chữ đ và dấu chấm trước khi ép kiểu lương
+            string luongText = txtTienluong.Text.Replace("đ", "").Replace(".", "").Trim();
+            decimal luong = 0;
+            decimal.TryParse(luongText, out luong);
+
+            try
+            {
+                ketnoi();
+                string sql = @"UPDATE NhanVien 
+                     SET HoTen = @HoTen,
+                         GioiTinh = @GioiTinh,
+                         NgaySinh = @NgaySinh,
+                         DiaChi = @DiaChi,
+                         DienThoai = @DienThoai,
+                         NgayVaoLam = @NgayVaoLam,
+                         ChucVu = @ChucVu,
+                         TienLuong = @TienLuong,
+                         TenDangNhap = @TenDangNhap,
+                         MatKhau = @MatKhau,
+                         QuyenHan = @QuyenHan
+                     WHERE MaNhanVien = @MaNV";
+
+                cmd = new SqlCommand(sql, cnn);
+                cmd.Parameters.AddWithValue("@MaNV", txtMaNV.Text.Trim());
+                cmd.Parameters.AddWithValue("@HoTen", txtHoten.Text.Trim());
+                cmd.Parameters.AddWithValue("@GioiTinh", cbbGioitinh.Text.Trim());
+                cmd.Parameters.AddWithValue("@NgaySinh", dateNgaysinh.Value.Date);
+                cmd.Parameters.AddWithValue("@DiaChi", txtDiachi.Text.Trim());
+                cmd.Parameters.AddWithValue("@DienThoai", txtSodt.Text.Trim());
+                cmd.Parameters.AddWithValue("@NgayVaoLam", dateNgaylam.Value.Date);
+                cmd.Parameters.AddWithValue("@ChucVu", cbbChucvu.Text.Trim());
+                cmd.Parameters.AddWithValue("@TienLuong", luong);
+                cmd.Parameters.AddWithValue("@TenDangNhap", txtUser.Text.Trim());
+                cmd.Parameters.AddWithValue("@MatKhau", txtPass.Text.Trim());
+                cmd.Parameters.AddWithValue("@QuyenHan", cbbPer.Text.Trim());
+
+                int kq = cmd.ExecuteNonQuery();
+                ngatketnoi();
+
+                if (kq > 0)
+                {
+                    MessageBox.Show("Cập nhật nhân viên thành công.");
+                    btnLamMoi_Click(this, EventArgs.Empty);
+                }
+                else
+                {
+                    MessageBox.Show("Không tìm thấy mã nhân viên để sửa.");
+                }
+            }
+            catch (Exception ex)
+            {
+                ngatketnoi();
+                MessageBox.Show("Lỗi khi sửa nhân viên: " + ex.Message);
+            }
+        }
+
+        private void dataDsnv_CellClick(object sender, DataGridViewCellEventArgs e)
+        {
+            if (e.RowIndex < 0) return;
+
+            DataGridViewRow row = dataDsnv.Rows[e.RowIndex];
+            if (row.Cells[0].Value == null) return;
+
+            txtMaNV.Text = row.Cells[0].Value.ToString().Trim();
+            txtMaNV.ReadOnly = true;
+
+            txtHoten.Text = row.Cells[1].Value?.ToString();
+            cbbGioitinh.Text = row.Cells[2].Value?.ToString();
+
+            if (DateTime.TryParse(row.Cells[3].Value?.ToString(), out DateTime ngaySinh))
+                dateNgaysinh.Value = ngaySinh;
+
+            txtDiachi.Text = row.Cells[4].Value?.ToString();
+            txtSodt.Text = row.Cells[5].Value?.ToString();
+
+            if (DateTime.TryParse(row.Cells[6].Value?.ToString(), out DateTime ngayLam))
+                dateNgaylam.Value = ngayLam;
+
+            cbbChucvu.Text = row.Cells[7].Value?.ToString();
+            txtTienluong.Text = row.Cells[8].Value?.ToString();
+            txtUser.Text = row.Cells[9].Value?.ToString();
+            txtPass.Text = row.Cells[10].Value?.ToString();
+            cbbPer.Text = row.Cells[11].Value?.ToString();
+        }
+
+        private void btnXoa_Click(object sender, EventArgs e)
+        {
+            string maNV = txtMaNV.Text.Trim();
+            if (string.IsNullOrWhiteSpace(maNV))
+            {
+                MessageBox.Show("Vui lòng chọn nhân viên cần xóa.");
+                return;
+            }
+
+            DialogResult confirm = MessageBox.Show(
+                "Bạn có chắc muốn xóa nhân viên có mã " + maNV + " không?",
+                "Xác nhận xóa",
+                MessageBoxButtons.YesNo,
+                MessageBoxIcon.Warning
+            );
+
+            if (confirm != DialogResult.Yes) return;
+
+            try
+            {
+                // Xóa nhân viên theo cột MaNhanVien trong SQL Server
+                ketnoi();
+                string sql = "DELETE FROM NhanVien WHERE MaNhanVien = @MaNV";
+                cmd = new SqlCommand(sql, cnn);
+                cmd.Parameters.AddWithValue("@MaNV", maNV);
+
+                int kq = cmd.ExecuteNonQuery();
+                ngatketnoi();
+
+                if (kq > 0)
+                {
+                    MessageBox.Show("Xóa nhân viên thành công.");
+                    btnLamMoi_Click(this, EventArgs.Empty);
+                }
+                else
+                {
+                    MessageBox.Show("Không tìm thấy mã nhân viên để xóa.");
+                }
+            }
+            catch (Exception ex)
+            {
+                ngatketnoi();
+                MessageBox.Show("Lỗi khi xóa nhân viên: " + ex.Message);
+            }
         }
     }
 }

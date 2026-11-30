@@ -72,27 +72,7 @@ namespace frmMenu
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
-            Panel p = (Panel)sender;
-            int r = 20;
-            int d = r * 2;
 
-            GraphicsPath path = new GraphicsPath();
-            path.AddArc(0, 0, d, d, 180, 90);
-            path.AddArc(p.Width - d, 0, d, d, 270, 90);
-            path.AddArc(p.Width - d, p.Height - d, d, d, 0, 90);
-            path.AddArc(0, p.Height - d, d, d, 90, 90);
-            path.CloseFigure();
-
-            p.Region = new Region(path);
-
-            // Vẽ nền bán trong suốt và viền nhẹ cho khung đăng nhập
-            using (SolidBrush brush = new SolidBrush(Color.FromArgb(170, 20, 32, 48)))
-            using (Pen pen = new Pen(Color.FromArgb(110, 140, 200, 255), 1.5f))
-            {
-                e.Graphics.SmoothingMode = SmoothingMode.AntiAlias;
-                e.Graphics.FillPath(brush, path);
-                e.Graphics.DrawPath(pen, path);
-            }
         }
     }
 }
