@@ -121,4 +121,7 @@
   <data name="hinh_nen_may_tinh_cute_hinh_3_95a7b6b09b" type="System.Resources.ResXFileRef, System.Windows.Forms">
     <value>..\Resources\hinh_nen_may_tinh_cute_hinh_3_95a7b6b09b.png;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
   </data>
+  <data name="BgLogin" type="System.Resources.ResXFileRef, System.Windows.Forms">
+    <value>..\Resources\BgLogin.jpg;System.Drawing.Bitmap, System.Drawing, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a</value>
+  </data>
 </root>

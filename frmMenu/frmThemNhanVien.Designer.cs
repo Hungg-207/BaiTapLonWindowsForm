@@ -30,6 +30,7 @@
         {
             this.lblTitle = new System.Windows.Forms.Label();
             this.grbQuanLy = new System.Windows.Forms.GroupBox();
+            this.btnLamMoi = new System.Windows.Forms.Button();
             this.btnThoat = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
             this.txtTienluong = new System.Windows.Forms.TextBox();
@@ -92,6 +93,7 @@
             // grbQuanLy
             // 
             this.grbQuanLy.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.grbQuanLy.Controls.Add(this.btnLamMoi);
             this.grbQuanLy.Controls.Add(this.btnThoat);
             this.grbQuanLy.Controls.Add(this.btnAdd);
             this.grbQuanLy.Controls.Add(this.txtTienluong);
@@ -127,6 +129,16 @@
             this.grbQuanLy.TabStop = false;
             this.grbQuanLy.Text = "Thông Tin Nhân Viên";
             this.grbQuanLy.Enter += new System.EventHandler(this.grbQuanLy_Enter);
+            // 
+            // btnLamMoi
+            // 
+            this.btnLamMoi.Location = new System.Drawing.Point(733, 285);
+            this.btnLamMoi.Name = "btnLamMoi";
+            this.btnLamMoi.Size = new System.Drawing.Size(108, 30);
+            this.btnLamMoi.TabIndex = 33;
+            this.btnLamMoi.Text = "Lam Moi";
+            this.btnLamMoi.UseVisualStyleBackColor = true;
+            this.btnLamMoi.Click += new System.EventHandler(this.btnLamMoi_Click);
             // 
             // btnThoat
             // 
@@ -586,5 +598,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Column10;
         private System.Windows.Forms.DataGridViewTextBoxColumn Column11;
         private System.Windows.Forms.Button btnAdd;
+        private System.Windows.Forms.Button btnLamMoi;
     }
 }

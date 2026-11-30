@@ -35,18 +35,10 @@
             this.lblGioitinh = new System.Windows.Forms.Label();
             this.lblHoten = new System.Windows.Forms.Label();
             this.lblMaNv = new System.Windows.Forms.Label();
-            this.Column10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column9 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.grbQuanLy = new System.Windows.Forms.GroupBox();
             this.btnThoat = new System.Windows.Forms.Button();
             this.btnSua = new System.Windows.Forms.Button();
-            this.cbbChucvu = new System.Windows.Forms.ComboBox();
+            this.cbbCapbac = new System.Windows.Forms.ComboBox();
             this.dateNgaysinh = new System.Windows.Forms.DateTimePicker();
             this.cbbGioitinh = new System.Windows.Forms.ComboBox();
             this.txtHoten = new System.Windows.Forms.TextBox();
@@ -54,16 +46,25 @@
             this.txtSodt = new System.Windows.Forms.TextBox();
             this.txtPass = new System.Windows.Forms.TextBox();
             this.txtUser = new System.Windows.Forms.TextBox();
-            this.txtMaNV = new System.Windows.Forms.TextBox();
+            this.txtMaKH = new System.Windows.Forms.TextBox();
             this.lblPass = new System.Windows.Forms.Label();
             this.lblUser = new System.Windows.Forms.Label();
             this.lblRank = new System.Windows.Forms.Label();
-            this.colManv = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.grbDsNV = new System.Windows.Forms.GroupBox();
-            this.dataDsnv = new System.Windows.Forms.DataGridView();
+            this.dataDskh = new System.Windows.Forms.DataGridView();
+            this.colManv = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column3 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column4 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column5 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column7 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column9 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Column10 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnLammoi = new System.Windows.Forms.Button();
             this.grbQuanLy.SuspendLayout();
             this.grbDsNV.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataDsnv)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataDskh)).BeginInit();
             this.SuspendLayout();
             // 
             // lblTitle
@@ -139,60 +140,13 @@
             this.lblMaNv.TabIndex = 0;
             this.lblMaNv.Text = "Mã khách hàng:";
             // 
-            // Column10
-            // 
-            this.Column10.HeaderText = "Mật Khẩu";
-            this.Column10.MinimumWidth = 6;
-            this.Column10.Name = "Column10";
-            // 
-            // Column9
-            // 
-            this.Column9.HeaderText = "Tên Đăng Nhập";
-            this.Column9.MinimumWidth = 6;
-            this.Column9.Name = "Column9";
-            // 
-            // Column7
-            // 
-            this.Column7.HeaderText = "Cấp Bậc";
-            this.Column7.MinimumWidth = 6;
-            this.Column7.Name = "Column7";
-            // 
-            // Column5
-            // 
-            this.Column5.HeaderText = "Điện Thoại";
-            this.Column5.MinimumWidth = 6;
-            this.Column5.Name = "Column5";
-            // 
-            // Column4
-            // 
-            this.Column4.HeaderText = "Địa Chỉ";
-            this.Column4.MinimumWidth = 6;
-            this.Column4.Name = "Column4";
-            // 
-            // Column3
-            // 
-            this.Column3.HeaderText = "Ngày Sinh";
-            this.Column3.MinimumWidth = 6;
-            this.Column3.Name = "Column3";
-            // 
-            // Column2
-            // 
-            this.Column2.HeaderText = "Giới Tính";
-            this.Column2.MinimumWidth = 6;
-            this.Column2.Name = "Column2";
-            // 
-            // Column1
-            // 
-            this.Column1.HeaderText = "Họ Tên";
-            this.Column1.MinimumWidth = 6;
-            this.Column1.Name = "Column1";
-            // 
             // grbQuanLy
             // 
             this.grbQuanLy.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.grbQuanLy.Controls.Add(this.btnLammoi);
             this.grbQuanLy.Controls.Add(this.btnThoat);
             this.grbQuanLy.Controls.Add(this.btnSua);
-            this.grbQuanLy.Controls.Add(this.cbbChucvu);
+            this.grbQuanLy.Controls.Add(this.cbbCapbac);
             this.grbQuanLy.Controls.Add(this.dateNgaysinh);
             this.grbQuanLy.Controls.Add(this.cbbGioitinh);
             this.grbQuanLy.Controls.Add(this.txtHoten);
@@ -200,7 +154,7 @@
             this.grbQuanLy.Controls.Add(this.txtSodt);
             this.grbQuanLy.Controls.Add(this.txtPass);
             this.grbQuanLy.Controls.Add(this.txtUser);
-            this.grbQuanLy.Controls.Add(this.txtMaNV);
+            this.grbQuanLy.Controls.Add(this.txtMaKH);
             this.grbQuanLy.Controls.Add(this.lblPass);
             this.grbQuanLy.Controls.Add(this.lblUser);
             this.grbQuanLy.Controls.Add(this.lblRank);
@@ -218,6 +172,7 @@
             this.grbQuanLy.TabIndex = 7;
             this.grbQuanLy.TabStop = false;
             this.grbQuanLy.Text = "Thông Tin Nhân Viên";
+            this.grbQuanLy.Enter += new System.EventHandler(this.grbQuanLy_Enter);
             // 
             // btnThoat
             // 
@@ -237,20 +192,21 @@
             this.btnSua.TabIndex = 31;
             this.btnSua.Text = "Sửa";
             this.btnSua.UseVisualStyleBackColor = true;
+            this.btnSua.Click += new System.EventHandler(this.btnSua_Click);
             // 
-            // cbbChucvu
+            // cbbCapbac
             // 
-            this.cbbChucvu.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbbChucvu.FormattingEnabled = true;
-            this.cbbChucvu.Items.AddRange(new object[] {
+            this.cbbCapbac.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.cbbCapbac.FormattingEnabled = true;
+            this.cbbCapbac.Items.AddRange(new object[] {
             "Đồng",
             "Bạc",
             "Vàng",
             "Kim Cương"});
-            this.cbbChucvu.Location = new System.Drawing.Point(776, 63);
-            this.cbbChucvu.Name = "cbbChucvu";
-            this.cbbChucvu.Size = new System.Drawing.Size(293, 30);
-            this.cbbChucvu.TabIndex = 7;
+            this.cbbCapbac.Location = new System.Drawing.Point(776, 63);
+            this.cbbCapbac.Name = "cbbCapbac";
+            this.cbbCapbac.Size = new System.Drawing.Size(293, 30);
+            this.cbbCapbac.TabIndex = 7;
             // 
             // dateNgaysinh
             // 
@@ -312,13 +268,13 @@
             this.txtUser.Size = new System.Drawing.Size(293, 28);
             this.txtUser.TabIndex = 8;
             // 
-            // txtMaNV
+            // txtMaKH
             // 
-            this.txtMaNV.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtMaNV.Location = new System.Drawing.Point(256, 63);
-            this.txtMaNV.Name = "txtMaNV";
-            this.txtMaNV.Size = new System.Drawing.Size(293, 28);
-            this.txtMaNV.TabIndex = 1;
+            this.txtMaKH.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtMaKH.Location = new System.Drawing.Point(256, 63);
+            this.txtMaKH.Name = "txtMaKH";
+            this.txtMaKH.Size = new System.Drawing.Size(293, 28);
+            this.txtMaKH.TabIndex = 1;
             // 
             // lblPass
             // 
@@ -350,15 +306,9 @@
             this.lblRank.TabIndex = 7;
             this.lblRank.Text = "Cấp Bậc:";
             // 
-            // colManv
-            // 
-            this.colManv.HeaderText = "Mã Nhân Viên";
-            this.colManv.MinimumWidth = 6;
-            this.colManv.Name = "colManv";
-            // 
             // grbDsNV
             // 
-            this.grbDsNV.Controls.Add(this.dataDsnv);
+            this.grbDsNV.Controls.Add(this.dataDskh);
             this.grbDsNV.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.18868F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.grbDsNV.Location = new System.Drawing.Point(12, 385);
             this.grbDsNV.Name = "grbDsNV";
@@ -367,12 +317,12 @@
             this.grbDsNV.TabStop = false;
             this.grbDsNV.Text = "Danh Sách Nhân Viên";
             // 
-            // dataDsnv
+            // dataDskh
             // 
-            this.dataDsnv.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dataDsnv.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
-            this.dataDsnv.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataDsnv.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.dataDskh.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dataDskh.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
+            this.dataDskh.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dataDskh.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colManv,
             this.Column1,
             this.Column2,
@@ -382,12 +332,77 @@
             this.Column7,
             this.Column9,
             this.Column10});
-            this.dataDsnv.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataDsnv.Location = new System.Drawing.Point(3, 20);
-            this.dataDsnv.Name = "dataDsnv";
-            this.dataDsnv.RowHeadersWidth = 45;
-            this.dataDsnv.Size = new System.Drawing.Size(1173, 484);
-            this.dataDsnv.TabIndex = 0;
+            this.dataDskh.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.dataDskh.Location = new System.Drawing.Point(3, 20);
+            this.dataDskh.Name = "dataDskh";
+            this.dataDskh.RowHeadersWidth = 45;
+            this.dataDskh.Size = new System.Drawing.Size(1173, 484);
+            this.dataDskh.TabIndex = 0;
+            this.dataDskh.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataDskh_CellClick);
+            // 
+            // colManv
+            // 
+            this.colManv.HeaderText = "Mã Khách Hàng";
+            this.colManv.MinimumWidth = 6;
+            this.colManv.Name = "colManv";
+            // 
+            // Column1
+            // 
+            this.Column1.HeaderText = "Họ Tên";
+            this.Column1.MinimumWidth = 6;
+            this.Column1.Name = "Column1";
+            // 
+            // Column2
+            // 
+            this.Column2.HeaderText = "Giới Tính";
+            this.Column2.MinimumWidth = 6;
+            this.Column2.Name = "Column2";
+            // 
+            // Column3
+            // 
+            this.Column3.HeaderText = "Ngày Sinh";
+            this.Column3.MinimumWidth = 6;
+            this.Column3.Name = "Column3";
+            // 
+            // Column4
+            // 
+            this.Column4.HeaderText = "Địa Chỉ";
+            this.Column4.MinimumWidth = 6;
+            this.Column4.Name = "Column4";
+            // 
+            // Column5
+            // 
+            this.Column5.HeaderText = "Điện Thoại";
+            this.Column5.MinimumWidth = 6;
+            this.Column5.Name = "Column5";
+            // 
+            // Column7
+            // 
+            this.Column7.HeaderText = "Cấp Bậc";
+            this.Column7.MinimumWidth = 6;
+            this.Column7.Name = "Column7";
+            // 
+            // Column9
+            // 
+            this.Column9.HeaderText = "Tên Đăng Nhập";
+            this.Column9.MinimumWidth = 6;
+            this.Column9.Name = "Column9";
+            // 
+            // Column10
+            // 
+            this.Column10.HeaderText = "Mật Khẩu";
+            this.Column10.MinimumWidth = 6;
+            this.Column10.Name = "Column10";
+            // 
+            // btnLammoi
+            // 
+            this.btnLammoi.Location = new System.Drawing.Point(730, 285);
+            this.btnLammoi.Name = "btnLammoi";
+            this.btnLammoi.Size = new System.Drawing.Size(111, 30);
+            this.btnLammoi.TabIndex = 33;
+            this.btnLammoi.Text = "Làm mới";
+            this.btnLammoi.UseVisualStyleBackColor = true;
+            this.btnLammoi.Click += new System.EventHandler(this.btnLammoi_Click);
             // 
             // frmSuaKhachHang
             // 
@@ -397,13 +412,16 @@
             this.Controls.Add(this.lblTitle);
             this.Controls.Add(this.grbQuanLy);
             this.Controls.Add(this.grbDsNV);
+            this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
+            this.MaximizeBox = false;
             this.Name = "frmSuaKhachHang";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "SuaKhachHang";
+            this.Load += new System.EventHandler(this.frmSuaKhachHang_Load);
             this.grbQuanLy.ResumeLayout(false);
             this.grbQuanLy.PerformLayout();
             this.grbDsNV.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataDsnv)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dataDskh)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -417,18 +435,10 @@
         private System.Windows.Forms.Label lblGioitinh;
         private System.Windows.Forms.Label lblHoten;
         private System.Windows.Forms.Label lblMaNv;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column10;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column9;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column7;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
         private System.Windows.Forms.GroupBox grbQuanLy;
         private System.Windows.Forms.Button btnThoat;
         private System.Windows.Forms.Button btnSua;
-        private System.Windows.Forms.ComboBox cbbChucvu;
+        private System.Windows.Forms.ComboBox cbbCapbac;
         private System.Windows.Forms.DateTimePicker dateNgaysinh;
         private System.Windows.Forms.ComboBox cbbGioitinh;
         private System.Windows.Forms.TextBox txtHoten;
@@ -436,12 +446,21 @@
         private System.Windows.Forms.TextBox txtSodt;
         private System.Windows.Forms.TextBox txtPass;
         private System.Windows.Forms.TextBox txtUser;
-        private System.Windows.Forms.TextBox txtMaNV;
+        private System.Windows.Forms.TextBox txtMaKH;
         private System.Windows.Forms.Label lblPass;
         private System.Windows.Forms.Label lblUser;
         private System.Windows.Forms.Label lblRank;
-        private System.Windows.Forms.DataGridViewTextBoxColumn colManv;
         private System.Windows.Forms.GroupBox grbDsNV;
-        private System.Windows.Forms.DataGridView dataDsnv;
+        private System.Windows.Forms.DataGridView dataDskh;
+        private System.Windows.Forms.DataGridViewTextBoxColumn colManv;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column3;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column4;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column5;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column7;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column9;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Column10;
+        private System.Windows.Forms.Button btnLammoi;
     }
 }

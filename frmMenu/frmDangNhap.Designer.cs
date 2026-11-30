@@ -38,10 +38,11 @@
             this.txtUser = new System.Windows.Forms.TextBox();
             this.txtPass = new System.Windows.Forms.TextBox();
             this.errorProvider1 = new System.Windows.Forms.ErrorProvider(this.components);
-            this.panel1 = new System.Windows.Forms.Panel();
-            this.panel2 = new System.Windows.Forms.Panel();
+            this.panelLogin = new System.Windows.Forms.Panel();
+            this.pictureBoxBg = new System.Windows.Forms.PictureBox();
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).BeginInit();
-            this.panel1.SuspendLayout();
+            this.panelLogin.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxBg)).BeginInit();
             this.SuspendLayout();
             // 
             // lblTitle
@@ -49,7 +50,7 @@
             this.lblTitle.AutoSize = true;
             this.lblTitle.Font = new System.Drawing.Font("Segoe Script", 14.26415F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.Red;
-            this.lblTitle.Location = new System.Drawing.Point(62, 71);
+            this.lblTitle.Location = new System.Drawing.Point(41, 42);
             this.lblTitle.Name = "lblTitle";
             this.lblTitle.Size = new System.Drawing.Size(301, 34);
             this.lblTitle.TabIndex = 0;
@@ -59,7 +60,7 @@
             // 
             this.lblUser.AutoSize = true;
             this.lblUser.Font = new System.Drawing.Font("Segoe Script", 10.86792F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUser.Location = new System.Drawing.Point(64, 128);
+            this.lblUser.Location = new System.Drawing.Point(60, 101);
             this.lblUser.Name = "lblUser";
             this.lblUser.Size = new System.Drawing.Size(103, 25);
             this.lblUser.TabIndex = 1;
@@ -70,7 +71,7 @@
             // 
             this.lblPass.AutoSize = true;
             this.lblPass.Font = new System.Drawing.Font("Segoe Print", 10.86792F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPass.Location = new System.Drawing.Point(64, 212);
+            this.lblPass.Location = new System.Drawing.Point(60, 158);
             this.lblPass.Name = "lblPass";
             this.lblPass.Size = new System.Drawing.Size(99, 28);
             this.lblPass.TabIndex = 2;
@@ -78,10 +79,10 @@
             // 
             // btnDangNhap
             // 
-            this.btnDangNhap.Font = new System.Drawing.Font("Segoe Script", 10.18868F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDangNhap.Location = new System.Drawing.Point(86, 436);
+            this.btnDangNhap.Font = new System.Drawing.Font("Segoe Script", 8.150944F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDangNhap.Location = new System.Drawing.Point(45, 245);
             this.btnDangNhap.Name = "btnDangNhap";
-            this.btnDangNhap.Size = new System.Drawing.Size(93, 27);
+            this.btnDangNhap.Size = new System.Drawing.Size(95, 27);
             this.btnDangNhap.TabIndex = 3;
             this.btnDangNhap.Text = "Đăng Nhập";
             this.btnDangNhap.UseVisualStyleBackColor = true;
@@ -89,10 +90,10 @@
             // 
             // btnDangKy
             // 
-            this.btnDangKy.Font = new System.Drawing.Font("Segoe Script", 10.18868F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnDangKy.Location = new System.Drawing.Point(197, 436);
+            this.btnDangKy.Font = new System.Drawing.Font("Segoe Script", 8.150944F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnDangKy.Location = new System.Drawing.Point(146, 245);
             this.btnDangKy.Name = "btnDangKy";
-            this.btnDangKy.Size = new System.Drawing.Size(93, 27);
+            this.btnDangKy.Size = new System.Drawing.Size(95, 27);
             this.btnDangKy.TabIndex = 4;
             this.btnDangKy.Text = "Đăng Ký";
             this.btnDangKy.UseVisualStyleBackColor = true;
@@ -100,10 +101,10 @@
             // 
             // btnThoat
             // 
-            this.btnThoat.Font = new System.Drawing.Font("Segoe Script", 10.18868F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.btnThoat.Location = new System.Drawing.Point(296, 436);
+            this.btnThoat.Font = new System.Drawing.Font("Segoe Script", 8.150944F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnThoat.Location = new System.Drawing.Point(247, 245);
             this.btnThoat.Name = "btnThoat";
-            this.btnThoat.Size = new System.Drawing.Size(93, 27);
+            this.btnThoat.Size = new System.Drawing.Size(95, 27);
             this.btnThoat.TabIndex = 5;
             this.btnThoat.Text = "Thoát";
             this.btnThoat.UseVisualStyleBackColor = true;
@@ -112,7 +113,7 @@
             // txtUser
             // 
             this.txtUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.26415F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtUser.Location = new System.Drawing.Point(68, 151);
+            this.txtUser.Location = new System.Drawing.Point(64, 124);
             this.txtUser.Name = "txtUser";
             this.txtUser.Size = new System.Drawing.Size(261, 31);
             this.txtUser.TabIndex = 6;
@@ -120,7 +121,7 @@
             // txtPass
             // 
             this.txtPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.26415F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPass.Location = new System.Drawing.Point(68, 235);
+            this.txtPass.Location = new System.Drawing.Point(64, 189);
             this.txtPass.Name = "txtPass";
             this.txtPass.Size = new System.Drawing.Size(261, 31);
             this.txtPass.TabIndex = 7;
@@ -129,49 +130,55 @@
             // 
             this.errorProvider1.ContainerControl = this;
             // 
-            // panel1
+            // panelLogin
             // 
-            this.panel1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(255)))), ((int)(((byte)(224)))), ((int)(((byte)(192)))));
-            this.panel1.Controls.Add(this.txtPass);
-            this.panel1.Controls.Add(this.txtUser);
-            this.panel1.Controls.Add(this.btnThoat);
-            this.panel1.Controls.Add(this.btnDangKy);
-            this.panel1.Controls.Add(this.btnDangNhap);
-            this.panel1.Controls.Add(this.lblPass);
-            this.panel1.Controls.Add(this.lblUser);
-            this.panel1.Controls.Add(this.lblTitle);
-            this.panel1.Dock = System.Windows.Forms.DockStyle.Right;
-            this.panel1.Location = new System.Drawing.Point(608, 0);
-            this.panel1.Name = "panel1";
-            this.panel1.Size = new System.Drawing.Size(401, 475);
-            this.panel1.TabIndex = 8;
+            this.panelLogin.BackColor = System.Drawing.Color.GhostWhite;
+            this.panelLogin.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.panelLogin.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.panelLogin.Controls.Add(this.txtPass);
+            this.panelLogin.Controls.Add(this.txtUser);
+            this.panelLogin.Controls.Add(this.btnThoat);
+            this.panelLogin.Controls.Add(this.btnDangKy);
+            this.panelLogin.Controls.Add(this.btnDangNhap);
+            this.panelLogin.Controls.Add(this.lblPass);
+            this.panelLogin.Controls.Add(this.lblUser);
+            this.panelLogin.Controls.Add(this.lblTitle);
+            this.panelLogin.Location = new System.Drawing.Point(582, 135);
+            this.panelLogin.Name = "panelLogin";
+            this.panelLogin.Size = new System.Drawing.Size(387, 293);
+            this.panelLogin.TabIndex = 8;
+            this.panelLogin.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             // 
-            // panel2
+            // pictureBoxBg
             // 
-            this.panel2.BackgroundImage = global::frmMenu.Properties.Resources.hinh_nen_may_tinh_cute_hinh_3_95a7b6b09b;
-            this.panel2.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.panel2.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.panel2.Location = new System.Drawing.Point(0, 0);
-            this.panel2.Name = "panel2";
-            this.panel2.Size = new System.Drawing.Size(608, 475);
-            this.panel2.TabIndex = 9;
+            this.pictureBoxBg.BackgroundImage = global::frmMenu.Properties.Resources.BgLogin;
+            this.pictureBoxBg.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
+            this.pictureBoxBg.Dock = System.Windows.Forms.DockStyle.Fill;
+            this.pictureBoxBg.Location = new System.Drawing.Point(0, 0);
+            this.pictureBoxBg.Name = "pictureBoxBg";
+            this.pictureBoxBg.Size = new System.Drawing.Size(1009, 475);
+            this.pictureBoxBg.TabIndex = 9;
+            this.pictureBoxBg.TabStop = false;
             // 
             // frmDangNhap
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
             this.ClientSize = new System.Drawing.Size(1009, 475);
-            this.Controls.Add(this.panel2);
-            this.Controls.Add(this.panel1);
+            this.Controls.Add(this.panelLogin);
+            this.Controls.Add(this.pictureBoxBg);
+            this.DoubleBuffered = true;
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
             this.MaximizeBox = false;
             this.Name = "frmDangNhap";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Đăng Nhập ";
             ((System.ComponentModel.ISupportInitialize)(this.errorProvider1)).EndInit();
-            this.panel1.ResumeLayout(false);
-            this.panel1.PerformLayout();
+            this.panelLogin.ResumeLayout(false);
+            this.panelLogin.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.pictureBoxBg)).EndInit();
             this.ResumeLayout(false);
 
         }
@@ -187,7 +194,7 @@
         private System.Windows.Forms.TextBox txtUser;
         private System.Windows.Forms.TextBox txtPass;
         private System.Windows.Forms.ErrorProvider errorProvider1;
-        private System.Windows.Forms.Panel panel2;
-        private System.Windows.Forms.Panel panel1;
+        private System.Windows.Forms.Panel panelLogin;
+        private System.Windows.Forms.PictureBox pictureBoxBg;
     }
 }
