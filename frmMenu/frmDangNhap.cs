@@ -61,5 +61,10 @@ namespace frmMenu
             frm.ShowDialog();
             
         }
+
+        private void lblUser_Click(object sender, EventArgs e)
+        {
+
+        }
     }
 }
