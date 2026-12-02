@@ -82,6 +82,12 @@
     <Compile Include="frmQuanLyNhanVien.Designer.cs">
       <DependentUpon>frmQuanLyNhanVien.cs</DependentUpon>
     </Compile>
+    <Compile Include="frmQuanLyTaiKhoanCaNhan.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmQuanLyTaiKhoanCaNhan.Designer.cs">
+      <DependentUpon>frmQuanLyTaiKhoanCaNhan.cs</DependentUpon>
+    </Compile>
     <Compile Include="frmThongKeBaoCao.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -107,6 +113,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="frmQuanLyNhanVien.resx">
       <DependentUpon>frmQuanLyNhanVien.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmQuanLyTaiKhoanCaNhan.resx">
+      <DependentUpon>frmQuanLyTaiKhoanCaNhan.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmThongKeBaoCao.resx">
       <DependentUpon>frmThongKeBaoCao.cs</DependentUpon>
@@ -139,6 +148,12 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\BgLogin.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Pass.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\pass2.jpg" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

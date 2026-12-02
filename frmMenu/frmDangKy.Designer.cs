@@ -108,7 +108,7 @@
             // 
             this.lblUser.AutoSize = true;
             this.lblUser.Font = new System.Drawing.Font("Segoe Script", 10.86792F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUser.Location = new System.Drawing.Point(60, 101);
+            this.lblUser.Location = new System.Drawing.Point(60, 96);
             this.lblUser.Name = "lblUser";
             this.lblUser.Size = new System.Drawing.Size(103, 25);
             this.lblUser.TabIndex = 1;

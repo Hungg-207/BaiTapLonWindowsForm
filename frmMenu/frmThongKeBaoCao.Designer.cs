@@ -28,13 +28,13 @@
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
             this.lblBaoCao = new System.Windows.Forms.Label();
             this.panel1 = new System.Windows.Forms.Panel();
-            this.dataBaoCao = new System.Windows.Forms.DataGridView();
             this.btnQuaylai = new System.Windows.Forms.Button();
             this.lblChonTK = new System.Windows.Forms.Label();
             this.cbbChonTK = new System.Windows.Forms.ComboBox();
+            this.dataBaoCao = new System.Windows.Forms.DataGridView();
             this.panel1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataBaoCao)).BeginInit();
             this.SuspendLayout();
@@ -63,25 +63,6 @@
             this.panel1.Size = new System.Drawing.Size(1297, 177);
             this.panel1.TabIndex = 4;
             // 
-            // dataBaoCao
-            // 
-            this.dataBaoCao.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
-            this.dataBaoCao.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
-            this.dataBaoCao.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle3.BackColor = System.Drawing.SystemColors.Window;
-            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle3.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dataBaoCao.DefaultCellStyle = dataGridViewCellStyle3;
-            this.dataBaoCao.Location = new System.Drawing.Point(0, 175);
-            this.dataBaoCao.Name = "dataBaoCao";
-            this.dataBaoCao.RowHeadersWidth = 45;
-            this.dataBaoCao.Size = new System.Drawing.Size(1297, 451);
-            this.dataBaoCao.TabIndex = 3;
-            // 
             // btnQuaylai
             // 
             this.btnQuaylai.Font = new System.Drawing.Font("Microsoft Sans Serif", 14.26415F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -91,6 +72,7 @@
             this.btnQuaylai.TabIndex = 7;
             this.btnQuaylai.Text = "Quay Lại";
             this.btnQuaylai.UseVisualStyleBackColor = true;
+            this.btnQuaylai.Click += new System.EventHandler(this.btnQuaylai_Click_1);
             // 
             // lblChonTK
             // 
@@ -118,6 +100,25 @@
             this.cbbChonTK.Size = new System.Drawing.Size(770, 33);
             this.cbbChonTK.TabIndex = 5;
             this.cbbChonTK.SelectedIndexChanged += new System.EventHandler(this.cbbChonTK_SelectedIndexChanged);
+            // 
+            // dataBaoCao
+            // 
+            this.dataBaoCao.AutoSizeColumnsMode = System.Windows.Forms.DataGridViewAutoSizeColumnsMode.Fill;
+            this.dataBaoCao.AutoSizeRowsMode = System.Windows.Forms.DataGridViewAutoSizeRowsMode.AllCells;
+            this.dataBaoCao.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle1.BackColor = System.Drawing.SystemColors.Window;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dataBaoCao.DefaultCellStyle = dataGridViewCellStyle1;
+            this.dataBaoCao.Location = new System.Drawing.Point(0, 175);
+            this.dataBaoCao.Name = "dataBaoCao";
+            this.dataBaoCao.RowHeadersWidth = 45;
+            this.dataBaoCao.Size = new System.Drawing.Size(1297, 451);
+            this.dataBaoCao.TabIndex = 3;
             // 
             // frmThongKeBaoCao
             // 

@@ -169,6 +169,12 @@ namespace frmMenu
                 MessageBox.Show("Lỗi tải báo cáo: " + ex.Message);
             }
         }
-    
+
+        private void btnQuaylai_Click_1(object sender, EventArgs e)
+        {
+            this.Hide();
+            frmMenu frm = new frmMenu();
+            frm.ShowDialog();
+        }
     }
 }

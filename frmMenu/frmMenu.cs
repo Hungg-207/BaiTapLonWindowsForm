@@ -27,6 +27,7 @@ namespace frmMenu
         }
         private void thốngKêBáoCáoToolStripMenuItem_Click(object sender, EventArgs e)
         {
+            this.Hide();
             frmThongKeBaoCao frm = new frmThongKeBaoCao();
             frm.ShowDialog();
         }
@@ -75,6 +76,12 @@ namespace frmMenu
         private void quảnLýKháchHàngToolStripMenuItem_Click(object sender, EventArgs e)
         {
             frmQuanLyKhachHang frm = new frmQuanLyKhachHang();
+            frm.ShowDialog();
+        }
+
+        private void quảnLýTàiKhoảnToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            frmQuanLyTaiKhoanCaNhan frm = new frmQuanLyTaiKhoanCaNhan();
             frm.ShowDialog();
         }
     }
