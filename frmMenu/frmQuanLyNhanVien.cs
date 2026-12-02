@@ -451,5 +451,10 @@ namespace frmMenu
                 MessageBox.Show("Lỗi khi xóa nhân viên: " + ex.Message);
             }
         }
+
+        private void dataDsnv_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }

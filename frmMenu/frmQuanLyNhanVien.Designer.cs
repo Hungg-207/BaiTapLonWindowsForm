@@ -94,7 +94,7 @@
             // 
             // grbQuanLy
             // 
-            this.grbQuanLy.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.grbQuanLy.BackColor = System.Drawing.SystemColors.Control;
             this.grbQuanLy.Controls.Add(this.btnXoa);
             this.grbQuanLy.Controls.Add(this.btnSua);
             this.grbQuanLy.Controls.Add(this.btnLamMoi);
@@ -484,6 +484,7 @@
             this.dataDsnv.Size = new System.Drawing.Size(1173, 484);
             this.dataDsnv.TabIndex = 0;
             this.dataDsnv.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataDsnv_CellClick);
+            this.dataDsnv.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataDsnv_CellContentClick);
             // 
             // colManv
             // 

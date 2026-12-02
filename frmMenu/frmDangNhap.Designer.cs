@@ -144,7 +144,7 @@
             this.panelLogin.Controls.Add(this.lblPass);
             this.panelLogin.Controls.Add(this.lblUser);
             this.panelLogin.Controls.Add(this.lblTitle);
-            this.panelLogin.Location = new System.Drawing.Point(410, 214);
+            this.panelLogin.Location = new System.Drawing.Point(424, 167);
             this.panelLogin.Name = "panelLogin";
             this.panelLogin.Size = new System.Drawing.Size(387, 293);
             this.panelLogin.TabIndex = 8;

@@ -30,7 +30,6 @@
         {
             this.btnThoat = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
-            this.cbbCapbac = new System.Windows.Forms.ComboBox();
             this.dateNgaysinh = new System.Windows.Forms.DateTimePicker();
             this.cbbGioitinh = new System.Windows.Forms.ComboBox();
             this.txtHoten = new System.Windows.Forms.TextBox();
@@ -64,6 +63,7 @@
             this.btnXoa = new System.Windows.Forms.Button();
             this.btnSua = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
+            this.txtCapBac = new System.Windows.Forms.TextBox();
             this.grbDsNV.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataDskh)).BeginInit();
             this.grbQuanLy.SuspendLayout();
@@ -88,23 +88,6 @@
             this.btnAdd.Text = "Thêm";
             this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
-            // 
-            // cbbCapbac
-            // 
-            this.cbbCapbac.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.cbbCapbac.FormattingEnabled = true;
-            this.cbbCapbac.Items.AddRange(new object[] {
-            "Mới",
-            "",
-            "Thường",
-            "",
-            "Thân Thiết",
-            "",
-            "VIP"});
-            this.cbbCapbac.Location = new System.Drawing.Point(776, 63);
-            this.cbbCapbac.Name = "cbbCapbac";
-            this.cbbCapbac.Size = new System.Drawing.Size(293, 30);
-            this.cbbCapbac.TabIndex = 7;
             // 
             // dateNgaysinh
             // 
@@ -355,13 +338,13 @@
             // 
             // grbQuanLy
             // 
-            this.grbQuanLy.BackColor = System.Drawing.SystemColors.ActiveCaption;
+            this.grbQuanLy.BackColor = System.Drawing.SystemColors.Control;
+            this.grbQuanLy.Controls.Add(this.txtCapBac);
             this.grbQuanLy.Controls.Add(this.btnLammoi);
             this.grbQuanLy.Controls.Add(this.btnXoa);
             this.grbQuanLy.Controls.Add(this.btnSua);
             this.grbQuanLy.Controls.Add(this.btnThoat);
             this.grbQuanLy.Controls.Add(this.btnAdd);
-            this.grbQuanLy.Controls.Add(this.cbbCapbac);
             this.grbQuanLy.Controls.Add(this.dateNgaysinh);
             this.grbQuanLy.Controls.Add(this.cbbGioitinh);
             this.grbQuanLy.Controls.Add(this.txtHoten);
@@ -431,6 +414,14 @@
             this.lblTitle.Text = "QUẢN LÝ KHÁCH HÀNG";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
+            // txtCapBac
+            // 
+            this.txtCapBac.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCapBac.Location = new System.Drawing.Point(776, 60);
+            this.txtCapBac.Name = "txtCapBac";
+            this.txtCapBac.Size = new System.Drawing.Size(293, 28);
+            this.txtCapBac.TabIndex = 36;
+            // 
             // frmQuanLyKhachHang
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
@@ -455,7 +446,6 @@
 
         private System.Windows.Forms.Button btnThoat;
         private System.Windows.Forms.Button btnAdd;
-        private System.Windows.Forms.ComboBox cbbCapbac;
         private System.Windows.Forms.DateTimePicker dateNgaysinh;
         private System.Windows.Forms.ComboBox cbbGioitinh;
         private System.Windows.Forms.TextBox txtHoten;
@@ -489,5 +479,6 @@
         private System.Windows.Forms.Button btnLammoi;
         private System.Windows.Forms.Button btnXoa;
         private System.Windows.Forms.Button btnSua;
+        private System.Windows.Forms.TextBox txtCapBac;
     }
 }
