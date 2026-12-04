@@ -86,7 +86,7 @@ namespace frmMenu
                 cmd.Parameters.AddWithValue("@NgaySinh", dateNgaysinh.Value.Date);
                 cmd.Parameters.AddWithValue("@DiaChi", txtDiachi.Text.Trim());
                 cmd.Parameters.AddWithValue("@DienThoai", txtSodt.Text.Trim());
-                cmd.Parameters.AddWithValue("@CapBac", cbbCapbac.Text.Trim());
+                cmd.Parameters.AddWithValue("@CapBac", txtCapBac.Text.Trim());
                 cmd.Parameters.AddWithValue("@TenDangNhap", txtUser.Text.Trim());
                 cmd.Parameters.AddWithValue("@MatKhau", txtPass.Text.Trim());
 
@@ -114,7 +114,7 @@ namespace frmMenu
             txtUser.Clear();
             txtPass.Clear();
             cbbGioitinh.SelectedIndex = -1;
-            cbbCapbac.SelectedIndex = -1;
+            txtCapBac.Clear();
             dateNgaysinh.Value = DateTime.Today;
         }
 
@@ -196,7 +196,7 @@ namespace frmMenu
                 cmd.Parameters.AddWithValue("@NgaySinh", dateNgaysinh.Value.Date);
                 cmd.Parameters.AddWithValue("@DiaChi", txtDiachi.Text.Trim());
                 cmd.Parameters.AddWithValue("@DienThoai", txtSodt.Text.Trim());
-                cmd.Parameters.AddWithValue("@CapBac", cbbCapbac.Text.Trim());
+                cmd.Parameters.AddWithValue("@CapBac", txtCapBac.Text.Trim());
                 cmd.Parameters.AddWithValue("@TenDangNhap", txtUser.Text.Trim());
                 cmd.Parameters.AddWithValue("@MatKhau", txtPass.Text.Trim());
 
@@ -238,7 +238,7 @@ namespace frmMenu
 
             txtDiachi.Text = row.Cells[4].Value?.ToString();
             txtSodt.Text = row.Cells[5].Value?.ToString();
-            cbbCapbac.Text = row.Cells[6].Value?.ToString();
+            txtCapBac.Text = row.Cells[6].Value?.ToString();
             txtUser.Text = row.Cells[7].Value?.ToString();
             txtPass.Text = row.Cells[8].Value?.ToString();
         }
@@ -253,7 +253,7 @@ namespace frmMenu
             txtUser.Clear();
             txtPass.Clear();
             cbbGioitinh.SelectedIndex = -1;
-            cbbCapbac.SelectedIndex = -1;
+            txtCapBac.Clear();
             frmQuanLyKhachHang_Load(this, EventArgs.Empty);
         }
     }
