@@ -59,11 +59,11 @@
             this.lblHoten = new System.Windows.Forms.Label();
             this.lblMaNv = new System.Windows.Forms.Label();
             this.grbQuanLy = new System.Windows.Forms.GroupBox();
+            this.txtCapBac = new System.Windows.Forms.TextBox();
             this.btnLammoi = new System.Windows.Forms.Button();
             this.btnXoa = new System.Windows.Forms.Button();
             this.btnSua = new System.Windows.Forms.Button();
             this.lblTitle = new System.Windows.Forms.Label();
-            this.txtCapBac = new System.Windows.Forms.TextBox();
             this.grbDsNV.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dataDskh)).BeginInit();
             this.grbQuanLy.SuspendLayout();
@@ -71,9 +71,10 @@
             // 
             // btnThoat
             // 
-            this.btnThoat.Location = new System.Drawing.Point(961, 285);
+            this.btnThoat.Location = new System.Drawing.Point(1281, 351);
+            this.btnThoat.Margin = new System.Windows.Forms.Padding(4);
             this.btnThoat.Name = "btnThoat";
-            this.btnThoat.Size = new System.Drawing.Size(108, 30);
+            this.btnThoat.Size = new System.Drawing.Size(144, 37);
             this.btnThoat.TabIndex = 32;
             this.btnThoat.Text = "Thoát";
             this.btnThoat.UseVisualStyleBackColor = true;
@@ -81,9 +82,10 @@
             // 
             // btnAdd
             // 
-            this.btnAdd.Location = new System.Drawing.Point(505, 285);
+            this.btnAdd.Location = new System.Drawing.Point(673, 351);
+            this.btnAdd.Margin = new System.Windows.Forms.Padding(4);
             this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(108, 30);
+            this.btnAdd.Size = new System.Drawing.Size(144, 37);
             this.btnAdd.TabIndex = 31;
             this.btnAdd.Text = "Thêm";
             this.btnAdd.UseVisualStyleBackColor = true;
@@ -92,9 +94,10 @@
             // dateNgaysinh
             // 
             this.dateNgaysinh.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.dateNgaysinh.Location = new System.Drawing.Point(256, 165);
+            this.dateNgaysinh.Location = new System.Drawing.Point(341, 203);
+            this.dateNgaysinh.Margin = new System.Windows.Forms.Padding(4);
             this.dateNgaysinh.Name = "dateNgaysinh";
-            this.dateNgaysinh.Size = new System.Drawing.Size(293, 28);
+            this.dateNgaysinh.Size = new System.Drawing.Size(389, 31);
             this.dateNgaysinh.TabIndex = 4;
             // 
             // cbbGioitinh
@@ -105,66 +108,74 @@
             "Nam",
             "Nữ",
             "FemBoy"});
-            this.cbbGioitinh.Location = new System.Drawing.Point(256, 130);
+            this.cbbGioitinh.Location = new System.Drawing.Point(341, 160);
+            this.cbbGioitinh.Margin = new System.Windows.Forms.Padding(4);
             this.cbbGioitinh.Name = "cbbGioitinh";
-            this.cbbGioitinh.Size = new System.Drawing.Size(293, 30);
+            this.cbbGioitinh.Size = new System.Drawing.Size(389, 33);
             this.cbbGioitinh.TabIndex = 3;
             // 
             // txtHoten
             // 
             this.txtHoten.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtHoten.Location = new System.Drawing.Point(256, 97);
+            this.txtHoten.Location = new System.Drawing.Point(341, 119);
+            this.txtHoten.Margin = new System.Windows.Forms.Padding(4);
             this.txtHoten.Name = "txtHoten";
-            this.txtHoten.Size = new System.Drawing.Size(293, 28);
+            this.txtHoten.Size = new System.Drawing.Size(389, 31);
             this.txtHoten.TabIndex = 2;
             // 
             // txtDiachi
             // 
             this.txtDiachi.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDiachi.Location = new System.Drawing.Point(256, 201);
+            this.txtDiachi.Location = new System.Drawing.Point(341, 247);
+            this.txtDiachi.Margin = new System.Windows.Forms.Padding(4);
             this.txtDiachi.Name = "txtDiachi";
-            this.txtDiachi.Size = new System.Drawing.Size(293, 28);
+            this.txtDiachi.Size = new System.Drawing.Size(389, 31);
             this.txtDiachi.TabIndex = 5;
             // 
             // txtPass
             // 
             this.txtPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtPass.Location = new System.Drawing.Point(775, 133);
+            this.txtPass.Location = new System.Drawing.Point(1033, 164);
+            this.txtPass.Margin = new System.Windows.Forms.Padding(4);
             this.txtPass.Name = "txtPass";
-            this.txtPass.Size = new System.Drawing.Size(293, 28);
+            this.txtPass.Size = new System.Drawing.Size(389, 31);
             this.txtPass.TabIndex = 9;
             // 
             // txtSodt
             // 
             this.txtSodt.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtSodt.Location = new System.Drawing.Point(256, 237);
+            this.txtSodt.Location = new System.Drawing.Point(341, 292);
+            this.txtSodt.Margin = new System.Windows.Forms.Padding(4);
             this.txtSodt.Name = "txtSodt";
-            this.txtSodt.Size = new System.Drawing.Size(293, 28);
+            this.txtSodt.Size = new System.Drawing.Size(389, 31);
             this.txtSodt.TabIndex = 6;
             // 
             // txtUser
             // 
             this.txtUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtUser.Location = new System.Drawing.Point(776, 97);
+            this.txtUser.Location = new System.Drawing.Point(1035, 119);
+            this.txtUser.Margin = new System.Windows.Forms.Padding(4);
             this.txtUser.Name = "txtUser";
-            this.txtUser.Size = new System.Drawing.Size(293, 28);
+            this.txtUser.Size = new System.Drawing.Size(389, 31);
             this.txtUser.TabIndex = 8;
             // 
             // txtMaKH
             // 
             this.txtMaKH.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtMaKH.Location = new System.Drawing.Point(256, 63);
+            this.txtMaKH.Location = new System.Drawing.Point(341, 78);
+            this.txtMaKH.Margin = new System.Windows.Forms.Padding(4);
             this.txtMaKH.Name = "txtMaKH";
-            this.txtMaKH.Size = new System.Drawing.Size(293, 28);
+            this.txtMaKH.Size = new System.Drawing.Size(389, 31);
             this.txtMaKH.TabIndex = 1;
             // 
             // lblPass
             // 
             this.lblPass.AutoSize = true;
             this.lblPass.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblPass.Location = new System.Drawing.Point(678, 133);
+            this.lblPass.Location = new System.Drawing.Point(904, 164);
+            this.lblPass.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblPass.Name = "lblPass";
-            this.lblPass.Size = new System.Drawing.Size(91, 24);
+            this.lblPass.Size = new System.Drawing.Size(107, 25);
             this.lblPass.TabIndex = 10;
             this.lblPass.Text = "Mật khẩu:";
             // 
@@ -172,9 +183,10 @@
             // 
             this.lblUser.AutoSize = true;
             this.lblUser.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblUser.Location = new System.Drawing.Point(623, 96);
+            this.lblUser.Location = new System.Drawing.Point(831, 118);
+            this.lblUser.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblUser.Name = "lblUser";
-            this.lblUser.Size = new System.Drawing.Size(146, 24);
+            this.lblUser.Size = new System.Drawing.Size(163, 25);
             this.lblUser.TabIndex = 9;
             this.lblUser.Text = "Tên đăng nhập:";
             // 
@@ -182,9 +194,10 @@
             // 
             this.lblRank.AutoSize = true;
             this.lblRank.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblRank.Location = new System.Drawing.Point(683, 63);
+            this.lblRank.Location = new System.Drawing.Point(911, 78);
+            this.lblRank.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblRank.Name = "lblRank";
-            this.lblRank.Size = new System.Drawing.Size(86, 24);
+            this.lblRank.Size = new System.Drawing.Size(100, 25);
             this.lblRank.TabIndex = 7;
             this.lblRank.Text = "Cấp Bậc:";
             // 
@@ -192,9 +205,11 @@
             // 
             this.grbDsNV.Controls.Add(this.dataDskh);
             this.grbDsNV.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.18868F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grbDsNV.Location = new System.Drawing.Point(12, 387);
+            this.grbDsNV.Location = new System.Drawing.Point(16, 476);
+            this.grbDsNV.Margin = new System.Windows.Forms.Padding(4);
             this.grbDsNV.Name = "grbDsNV";
-            this.grbDsNV.Size = new System.Drawing.Size(1179, 507);
+            this.grbDsNV.Padding = new System.Windows.Forms.Padding(4);
+            this.grbDsNV.Size = new System.Drawing.Size(1572, 624);
             this.grbDsNV.TabIndex = 5;
             this.grbDsNV.TabStop = false;
             this.grbDsNV.Text = "Danh Sách Nhân Viên";
@@ -215,12 +230,14 @@
             this.Column9,
             this.Column10});
             this.dataDskh.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dataDskh.Location = new System.Drawing.Point(3, 20);
+            this.dataDskh.Location = new System.Drawing.Point(4, 24);
+            this.dataDskh.Margin = new System.Windows.Forms.Padding(4);
             this.dataDskh.Name = "dataDskh";
             this.dataDskh.RowHeadersWidth = 45;
-            this.dataDskh.Size = new System.Drawing.Size(1173, 484);
+            this.dataDskh.Size = new System.Drawing.Size(1564, 596);
             this.dataDskh.TabIndex = 0;
             this.dataDskh.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataDskh_CellClick);
+            this.dataDskh.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dataDskh_CellContentClick);
             // 
             // colManv
             // 
@@ -280,9 +297,10 @@
             // 
             this.lblDt.AutoSize = true;
             this.lblDt.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDt.Location = new System.Drawing.Point(150, 237);
+            this.lblDt.Location = new System.Drawing.Point(200, 292);
+            this.lblDt.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblDt.Name = "lblDt";
-            this.lblDt.Size = new System.Drawing.Size(99, 24);
+            this.lblDt.Size = new System.Drawing.Size(115, 25);
             this.lblDt.TabIndex = 5;
             this.lblDt.Text = "Điện thoại:";
             // 
@@ -290,9 +308,10 @@
             // 
             this.lblDiachi.AutoSize = true;
             this.lblDiachi.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblDiachi.Location = new System.Drawing.Point(176, 204);
+            this.lblDiachi.Location = new System.Drawing.Point(235, 251);
+            this.lblDiachi.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblDiachi.Name = "lblDiachi";
-            this.lblDiachi.Size = new System.Drawing.Size(72, 24);
+            this.lblDiachi.Size = new System.Drawing.Size(84, 25);
             this.lblDiachi.TabIndex = 4;
             this.lblDiachi.Text = "Địa chỉ:";
             // 
@@ -300,9 +319,10 @@
             // 
             this.lblNgaysinh.AutoSize = true;
             this.lblNgaysinh.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblNgaysinh.Location = new System.Drawing.Point(151, 167);
+            this.lblNgaysinh.Location = new System.Drawing.Point(201, 206);
+            this.lblNgaysinh.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblNgaysinh.Name = "lblNgaysinh";
-            this.lblNgaysinh.Size = new System.Drawing.Size(99, 24);
+            this.lblNgaysinh.Size = new System.Drawing.Size(114, 25);
             this.lblNgaysinh.TabIndex = 3;
             this.lblNgaysinh.Text = "Ngày sinh:";
             // 
@@ -310,9 +330,10 @@
             // 
             this.lblGioitinh.AutoSize = true;
             this.lblGioitinh.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblGioitinh.Location = new System.Drawing.Point(165, 133);
+            this.lblGioitinh.Location = new System.Drawing.Point(220, 164);
+            this.lblGioitinh.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblGioitinh.Name = "lblGioitinh";
-            this.lblGioitinh.Size = new System.Drawing.Size(83, 24);
+            this.lblGioitinh.Size = new System.Drawing.Size(97, 25);
             this.lblGioitinh.TabIndex = 2;
             this.lblGioitinh.Text = "Giới tính:";
             // 
@@ -320,9 +341,10 @@
             // 
             this.lblHoten.AutoSize = true;
             this.lblHoten.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblHoten.Location = new System.Drawing.Point(178, 96);
+            this.lblHoten.Location = new System.Drawing.Point(237, 118);
+            this.lblHoten.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblHoten.Name = "lblHoten";
-            this.lblHoten.Size = new System.Drawing.Size(71, 24);
+            this.lblHoten.Size = new System.Drawing.Size(81, 25);
             this.lblHoten.TabIndex = 1;
             this.lblHoten.Text = "Họ tên:";
             // 
@@ -330,9 +352,10 @@
             // 
             this.lblMaNv.AutoSize = true;
             this.lblMaNv.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.lblMaNv.Location = new System.Drawing.Point(105, 63);
+            this.lblMaNv.Location = new System.Drawing.Point(140, 78);
+            this.lblMaNv.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblMaNv.Name = "lblMaNv";
-            this.lblMaNv.Size = new System.Drawing.Size(145, 24);
+            this.lblMaNv.Size = new System.Drawing.Size(166, 25);
             this.lblMaNv.TabIndex = 0;
             this.lblMaNv.Text = "Mã khách hàng:";
             // 
@@ -364,18 +387,31 @@
             this.grbQuanLy.Controls.Add(this.lblMaNv);
             this.grbQuanLy.Dock = System.Windows.Forms.DockStyle.Top;
             this.grbQuanLy.Font = new System.Drawing.Font("Microsoft Sans Serif", 10.18868F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.grbQuanLy.Location = new System.Drawing.Point(0, 54);
+            this.grbQuanLy.Location = new System.Drawing.Point(0, 66);
+            this.grbQuanLy.Margin = new System.Windows.Forms.Padding(4);
             this.grbQuanLy.Name = "grbQuanLy";
-            this.grbQuanLy.Size = new System.Drawing.Size(1193, 330);
+            this.grbQuanLy.Padding = new System.Windows.Forms.Padding(4);
+            this.grbQuanLy.Size = new System.Drawing.Size(1591, 406);
             this.grbQuanLy.TabIndex = 4;
             this.grbQuanLy.TabStop = false;
             this.grbQuanLy.Text = "Thông Tin Nhân Viên";
+            this.grbQuanLy.Enter += new System.EventHandler(this.grbQuanLy_Enter);
+            // 
+            // txtCapBac
+            // 
+            this.txtCapBac.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtCapBac.Location = new System.Drawing.Point(1035, 74);
+            this.txtCapBac.Margin = new System.Windows.Forms.Padding(4);
+            this.txtCapBac.Name = "txtCapBac";
+            this.txtCapBac.Size = new System.Drawing.Size(389, 31);
+            this.txtCapBac.TabIndex = 36;
             // 
             // btnLammoi
             // 
-            this.btnLammoi.Location = new System.Drawing.Point(847, 285);
+            this.btnLammoi.Location = new System.Drawing.Point(1129, 351);
+            this.btnLammoi.Margin = new System.Windows.Forms.Padding(4);
             this.btnLammoi.Name = "btnLammoi";
-            this.btnLammoi.Size = new System.Drawing.Size(108, 30);
+            this.btnLammoi.Size = new System.Drawing.Size(144, 37);
             this.btnLammoi.TabIndex = 35;
             this.btnLammoi.Text = "Làm mới";
             this.btnLammoi.UseVisualStyleBackColor = true;
@@ -383,9 +419,10 @@
             // 
             // btnXoa
             // 
-            this.btnXoa.Location = new System.Drawing.Point(733, 285);
+            this.btnXoa.Location = new System.Drawing.Point(977, 351);
+            this.btnXoa.Margin = new System.Windows.Forms.Padding(4);
             this.btnXoa.Name = "btnXoa";
-            this.btnXoa.Size = new System.Drawing.Size(108, 30);
+            this.btnXoa.Size = new System.Drawing.Size(144, 37);
             this.btnXoa.TabIndex = 34;
             this.btnXoa.Text = "Xóa";
             this.btnXoa.UseVisualStyleBackColor = true;
@@ -393,9 +430,10 @@
             // 
             // btnSua
             // 
-            this.btnSua.Location = new System.Drawing.Point(619, 285);
+            this.btnSua.Location = new System.Drawing.Point(825, 351);
+            this.btnSua.Margin = new System.Windows.Forms.Padding(4);
             this.btnSua.Name = "btnSua";
-            this.btnSua.Size = new System.Drawing.Size(108, 30);
+            this.btnSua.Size = new System.Drawing.Size(144, 37);
             this.btnSua.TabIndex = 33;
             this.btnSua.Text = "Sửa";
             this.btnSua.UseVisualStyleBackColor = true;
@@ -408,28 +446,22 @@
             this.lblTitle.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.69811F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTitle.ForeColor = System.Drawing.Color.Red;
             this.lblTitle.Location = new System.Drawing.Point(0, 0);
+            this.lblTitle.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Size = new System.Drawing.Size(1193, 54);
+            this.lblTitle.Size = new System.Drawing.Size(1591, 66);
             this.lblTitle.TabIndex = 3;
             this.lblTitle.Text = "QUẢN LÝ KHÁCH HÀNG";
             this.lblTitle.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             // 
-            // txtCapBac
-            // 
-            this.txtCapBac.Font = new System.Drawing.Font("Microsoft Sans Serif", 12.22642F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCapBac.Location = new System.Drawing.Point(776, 60);
-            this.txtCapBac.Name = "txtCapBac";
-            this.txtCapBac.Size = new System.Drawing.Size(293, 28);
-            this.txtCapBac.TabIndex = 36;
-            // 
             // frmQuanLyKhachHang
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1193, 891);
+            this.ClientSize = new System.Drawing.Size(1591, 1055);
             this.Controls.Add(this.grbDsNV);
             this.Controls.Add(this.grbQuanLy);
             this.Controls.Add(this.lblTitle);
+            this.Margin = new System.Windows.Forms.Padding(4);
             this.Name = "frmQuanLyKhachHang";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Thêm Khách Hàng";

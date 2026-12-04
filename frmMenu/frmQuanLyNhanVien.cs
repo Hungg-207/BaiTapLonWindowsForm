@@ -23,7 +23,7 @@ namespace frmMenu
         SqlDataAdapter da;
         DataTable dt;
 
-        string chuoikn = @"Data Source=HUNGGDAY\SQLEXPRESS;Initial Catalog=QuanLy;Integrated Security=True;User ID=sa";
+        string chuoikn = @"Data Source=localhost;Initial Catalog=QuanLy;Integrated Security=True";
         void ketnoi()
         {
             if (cnn == null)

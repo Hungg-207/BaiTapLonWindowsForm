@@ -57,13 +57,13 @@ namespace frmMenu
 
         private void chiNhánhHàNộiToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            frmQuanLyOto frm = new frmQuanLyOto();
+            frmQuanLyOtoHN frm = new frmQuanLyOtoHN();
             frm.ShowDialog();
         }
 
         private void chiNhánhTPHCMToolStripMenuItem1_Click(object sender, EventArgs e)
         {
-            frmQuanLyOto frm = new frmQuanLyOto();
+            frmQuanLyOtoHCM frm = new frmQuanLyOtoHCM();
             frm.ShowDialog();
         }
 

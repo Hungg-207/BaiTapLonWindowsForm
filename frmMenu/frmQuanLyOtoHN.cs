@@ -2,32 +2,113 @@
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
+using System.Data.SqlClient;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.IO;
 
 namespace frmMenu
 {
-    public partial class frmQuanLyOto : Form
+    public partial class frmQuanLyOtoHN : Form
     {
         private DataTable dtOto = new DataTable();
         private string duongDanAnh = "";
         private DataRow dongDangChon = null;
 
-        public frmQuanLyOto()
+        public frmQuanLyOtoHN()
         {
             InitializeComponent();
         }
 
+        // Doi ten Database neu can.
+        string chuoikn = @"Data Source=localhost;Initial Catalog=QuanLy;Integrated Security=True";
+
+        private void TaiDuLieu()
+        {
+            string sql = @"SELECT o.MaOto, o.TenOto, o.LoaiOto, o.HangSX,
+                o.NamSX, o.XuatXu, o.MauSac, o.GiaNhap, o.GiaBan,
+                o.SoLuong, o.NhaCungCap, c.TenChiNhanh AS ChiNhanh,
+                o.HinhAnh, o.MaChiNhanh
+                FROM Oto o INNER JOIN ChiNhanh c ON o.MaChiNhanh = c.MaChiNhanh";
+            using (SqlConnection cnn = new SqlConnection(chuoikn))
+            using (SqlDataAdapter da = new SqlDataAdapter(sql, cnn))
+            {
+                DataTable bang = new DataTable();
+                da.Fill(bang);
+                bang.PrimaryKey = new DataColumn[] { bang.Columns["MaOto"], bang.Columns["MaChiNhanh"] };
+                dtOto = bang;
+                dgvOto.DataSource = dtOto;
+            }
+            LamMoi();
+        }
+
+        private string MaChiNhanh()
+        {
+            return cboChiNhanh.SelectedIndex == 0 ? "CN01" : "CN02";
+        }
+
+        private void GanThamSo(SqlCommand cmd)
+        {
+            cmd.Parameters.Add("@MaOto", SqlDbType.VarChar, 10).Value = txtMaOto.Text.Trim();
+            cmd.Parameters.Add("@TenOto", SqlDbType.NVarChar, 100).Value = txtTenOto.Text.Trim();
+            cmd.Parameters.Add("@LoaiOto", SqlDbType.NVarChar, 50).Value = cboLoaiOto.Text;
+            cmd.Parameters.Add("@HangSX", SqlDbType.NVarChar, 50).Value = cboHangSX.Text;
+            cmd.Parameters.Add("@NamSX", SqlDbType.Int).Value = (int)nudNamSX.Value;
+            cmd.Parameters.Add("@XuatXu", SqlDbType.NVarChar, 50).Value = txtXuatXu.Text.Trim();
+            cmd.Parameters.Add("@MauSac", SqlDbType.NVarChar, 30).Value = cboMauSac.Text;
+            foreach (string ten in new[] { "@GiaNhap", "@GiaBan" })
+            {
+                SqlParameter p = cmd.Parameters.Add(ten, SqlDbType.Decimal);
+                p.Precision = 18; p.Scale = 2;
+                p.Value = decimal.Parse(ten == "@GiaNhap" ? txtGiaNhap.Text : txtGiaBan.Text);
+            }
+            cmd.Parameters.Add("@SoLuong", SqlDbType.Int).Value = (int)nudSoLuong.Value;
+            cmd.Parameters.Add("@NhaCungCap", SqlDbType.NVarChar, 100).Value = cboNhaCungCap.Text;
+            cmd.Parameters.Add("@HinhAnh", SqlDbType.NVarChar, 500).Value = string.IsNullOrEmpty(duongDanAnh) ? (object)DBNull.Value : duongDanAnh;
+            cmd.Parameters.Add("@MaChiNhanh", SqlDbType.VarChar, 10).Value = MaChiNhanh();
+        }
+
+        private void ThucThi(string sql, bool nhapLieu, bool dongCu)
+        {
+            try
+            {
+                int n;
+                using (SqlConnection cnn = new SqlConnection(chuoikn))
+                using (SqlCommand cmd = new SqlCommand(sql, cnn))
+                {
+                    if (nhapLieu) GanThamSo(cmd);
+                    if (dongCu)
+                    {
+                        cmd.Parameters.Add("@MaCu", SqlDbType.VarChar, 10).Value = dongDangChon["MaOto"];
+                        cmd.Parameters.Add("@ChiNhanhCu", SqlDbType.VarChar, 10).Value = dongDangChon["MaChiNhanh"];
+                    }
+                    cnn.Open();
+                    n = cmd.ExecuteNonQuery();
+                }
+                MessageBox.Show(n > 0 ? "Thao tác thành công!" : "Không tìm thấy bản ghi cần cập nhật!");
+            }
+            catch (SqlException ex)
+            {
+                MessageBox.Show(ex.Number == 2627 || ex.Number == 2601 ? "Mã ô tô đã tồn tại tại chi nhánh này!" : "Lỗi SQL: " + ex.Message);
+                return;
+            }
+            try { TaiDuLieu(); }
+            catch (Exception ex) { MessageBox.Show("Không thể tải lại dữ liệu: " + ex.Message); }
+        }
+
         private void frmQuanLyOto_Load(object sender, EventArgs e)
         {
-            KhoiTaoComboBox();
-            KhoiTaoBang();
-            LamMoi();
-
+            try
+            {
+                KhoiTaoComboBox();
+                KhoiTaoBang();
+                TaiDuLieu();
+                CanGiuaGiaoDien();
+            }
+            catch (Exception ex) { MessageBox.Show("Lỗi tải dữ liệu: " + ex.Message); }
         }
 
         // Khởi tạo ComboBox
@@ -88,18 +169,13 @@ namespace frmMenu
                 "VinFast"
             });
 
-            cboTimKiem.Items.Clear();
-            cboTimKiem.Items.AddRange(new string[]
-            {
-                "Mã ô tô",
-                "Tên ô tô",
-                "Loại ô tô",
-                "Hãng sản xuất",
-                "Màu sắc",
-                "Nhà cung cấp"
-            });
+            cboChiNhanh.Items.Clear();
+            cboChiNhanh.Items.AddRange(new string[] { "Chi nhánh Hà Nội", "Chi nhánh TP HCM" });
+            cboChiNhanh.DropDownStyle = ComboBoxStyle.DropDownList;
+           
+          
 
-            cboTimKiem.SelectedIndex = 0;
+          
 
             nudNamSX.Minimum = 1900;
             nudNamSX.Maximum = DateTime.Now.Year + 1;
@@ -114,25 +190,6 @@ namespace frmMenu
         // Khởi tạo bảng dữ liệu
         private void KhoiTaoBang()
         {
-            dtOto.Columns.Add("MaOto", typeof(string));
-            dtOto.Columns.Add("TenOto", typeof(string));
-            dtOto.Columns.Add("LoaiOto", typeof(string));
-            dtOto.Columns.Add("HangSX", typeof(string));
-            dtOto.Columns.Add("NamSX", typeof(int));
-            dtOto.Columns.Add("XuatXu", typeof(string));
-            dtOto.Columns.Add("MauSac", typeof(string));
-            dtOto.Columns.Add("GiaNhap", typeof(decimal));
-            dtOto.Columns.Add("GiaBan", typeof(decimal));
-            dtOto.Columns.Add("SoLuong", typeof(int));
-            dtOto.Columns.Add("NhaCungCap", typeof(string));
-            dtOto.Columns.Add("MoTa", typeof(string));
-            dtOto.Columns.Add("HinhAnh", typeof(string));
-
-            dtOto.PrimaryKey = new DataColumn[]
-            {
-                dtOto.Columns["MaOto"]
-            };
-
             dgvOto.AutoGenerateColumns = false;
 
             dgvOto.Columns["colMaOto"].DataPropertyName = "MaOto";
@@ -146,7 +203,10 @@ namespace frmMenu
             dgvOto.Columns["colGiaBan"].DataPropertyName = "GiaBan";
             dgvOto.Columns["colSoLuong"].DataPropertyName = "SoLuong";
             dgvOto.Columns["colNhaCungCap"].DataPropertyName = "NhaCungCap";
-            dgvOto.Columns["colMoTa"].DataPropertyName = "MoTa";
+            DataGridViewColumn cotChiNhanh = dgvOto.Columns["colChiNhanh"] ?? dgvOto.Columns["colMoTa"];
+            if (cotChiNhanh == null) throw new InvalidOperationException("Thiếu cột colChiNhanh trong Designer.");
+            cotChiNhanh.HeaderText = "Chi nhánh";
+            cotChiNhanh.DataPropertyName = "ChiNhanh";
 
             dgvOto.Columns["colGiaNhap"].DefaultCellStyle.Format = "N0";
             dgvOto.Columns["colGiaBan"].DefaultCellStyle.Format = "N0";
@@ -223,193 +283,49 @@ namespace frmMenu
                 return false;
             }
 
+            if (cboChiNhanh.SelectedIndex < 0)
+            {
+                MessageBox.Show("Vui lòng chọn chi nhánh!");
+                return false;
+            }
             return true;
         }
 
         // Thêm ô tô
         private void btnThem_Click(object sender, EventArgs e)
         {
-            if (!KiemTraDuLieu())
-                return;
-
-            string maOto = txtMaOto.Text.Trim();
-
-            if (dtOto.Rows.Find(maOto) != null)
-            {
-                MessageBox.Show("Mã ô tô đã tồn tại!");
-                txtMaOto.Focus();
-                return;
-            }
-
-            dtOto.Rows.Add(
-                maOto,
-                txtTenOto.Text.Trim(),
-                cboLoaiOto.Text,
-                cboHangSX.Text,
-                (int)nudNamSX.Value,
-                txtXuatXu.Text.Trim(),
-                cboMauSac.Text,
-                decimal.Parse(txtGiaNhap.Text),
-                decimal.Parse(txtGiaBan.Text),
-                (int)nudSoLuong.Value,
-                cboNhaCungCap.Text,
-                rtbMoTa.Text.Trim(),
-                duongDanAnh
-            );
-
-            MessageBox.Show(
-                "Thêm ô tô thành công!",
-                "Thông báo",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information
-            );
-
-            LamMoi();
+            if (!KiemTraDuLieu()) return;
+            ThucThi(@"INSERT INTO Oto (MaOto, TenOto, LoaiOto, HangSX, NamSX, XuatXu,
+                MauSac, GiaNhap, GiaBan, SoLuong, NhaCungCap, HinhAnh, MaChiNhanh)
+                VALUES (@MaOto, @TenOto, @LoaiOto, @HangSX, @NamSX, @XuatXu,
+                @MauSac, @GiaNhap, @GiaBan, @SoLuong, @NhaCungCap, @HinhAnh, @MaChiNhanh)", true, false);
         }
 
         // Sửa thông tin ô tô
         private void btnSua_Click(object sender, EventArgs e)
         {
-            if (dongDangChon == null)
-            {
-                MessageBox.Show("Vui lòng chọn ô tô cần sửa!");
-                return;
-            }
-
-            if (!KiemTraDuLieu())
-                return;
-
-            dongDangChon["TenOto"] = txtTenOto.Text.Trim();
-            dongDangChon["LoaiOto"] = cboLoaiOto.Text;
-            dongDangChon["HangSX"] = cboHangSX.Text;
-            dongDangChon["NamSX"] = (int)nudNamSX.Value;
-            dongDangChon["XuatXu"] = txtXuatXu.Text.Trim();
-            dongDangChon["MauSac"] = cboMauSac.Text;
-            dongDangChon["GiaNhap"] = decimal.Parse(txtGiaNhap.Text);
-            dongDangChon["GiaBan"] = decimal.Parse(txtGiaBan.Text);
-            dongDangChon["SoLuong"] = (int)nudSoLuong.Value;
-            dongDangChon["NhaCungCap"] = cboNhaCungCap.Text;
-            dongDangChon["MoTa"] = rtbMoTa.Text.Trim();
-            dongDangChon["HinhAnh"] = duongDanAnh;
-
-            MessageBox.Show("Sửa thông tin ô tô thành công!");
-
-            LamMoi();
+            if (dongDangChon == null) { MessageBox.Show("Vui lòng chọn ô tô cần sửa!"); return; }
+            if (!KiemTraDuLieu()) return;
+            ThucThi(@"UPDATE Oto SET TenOto=@TenOto, LoaiOto=@LoaiOto, HangSX=@HangSX,
+                NamSX=@NamSX, XuatXu=@XuatXu, MauSac=@MauSac, GiaNhap=@GiaNhap,
+                GiaBan=@GiaBan, SoLuong=@SoLuong, NhaCungCap=@NhaCungCap,
+                HinhAnh=@HinhAnh, MaChiNhanh=@MaChiNhanh
+                WHERE MaOto=@MaCu AND MaChiNhanh=@ChiNhanhCu", true, true);
         }
 
         // Xóa ô tô
         private void btnXoa_Click(object sender, EventArgs e)
         {
-            if (dongDangChon == null)
-            {
-                MessageBox.Show("Vui lòng chọn ô tô cần xóa!");
-                return;
-            }
-
-            DialogResult ketQua = MessageBox.Show(
-                "Bạn có chắc chắn muốn xóa ô tô này không?",
-                "Xác nhận xóa",
-                MessageBoxButtons.YesNo,
-                MessageBoxIcon.Warning
-            );
-
-            if (ketQua == DialogResult.Yes)
-            {
-                dtOto.Rows.Remove(dongDangChon);
-
-                MessageBox.Show("Xóa ô tô thành công!");
-
-                LamMoi();
-            }
+            if (dongDangChon == null) { MessageBox.Show("Vui lòng chọn ô tô cần xóa!"); return; }
+            if (MessageBox.Show("Bạn có chắc chắn muốn xóa ô tô này không?", "Xác nhận xóa",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Warning) == DialogResult.Yes)
+                ThucThi("DELETE FROM Oto WHERE MaOto=@MaCu AND MaChiNhanh=@ChiNhanhCu", false, true);
         }
 
         // Tìm kiếm ô tô
         private void btnTimKiem_Click(object sender, EventArgs e)
         {
-            string tuKhoa = txtTimKiem.Text.Trim();
-            string tenCot = "";
 
-            switch (cboTimKiem.SelectedIndex)
-            {
-                case 0:
-                    tenCot = "MaOto";
-                    break;
-
-                case 1:
-                    tenCot = "TenOto";
-                    break;
-
-                case 2:
-                    tenCot = "LoaiOto";
-                    break;
-
-                case 3:
-                    tenCot = "HangSX";
-                    break;
-
-                case 4:
-                    tenCot = "MauSac";
-                    break;
-
-                case 5:
-                    tenCot = "NhaCungCap";
-                    break;
-
-                default:
-                    MessageBox.Show("Vui lòng chọn tiêu chí tìm kiếm!");
-                    return;
-            }
-
-            LamMoiNhapLieu();
-
-            if (tuKhoa == "")
-            {
-                dtOto.DefaultView.RowFilter = "";
-                dgvOto.ClearSelection();
-                return;
-            }
-
-            StringBuilder sb = new StringBuilder();
-
-            foreach (char c in tuKhoa)
-            {
-                switch (c)
-                {
-                    case '\'':
-                        sb.Append("''");
-                        break;
-
-                    case '[':
-                        sb.Append("[[]");
-                        break;
-
-                    case ']':
-                        sb.Append("[]]");
-                        break;
-
-                    case '%':
-                        sb.Append("[%]");
-                        break;
-
-                    case '*':
-                        sb.Append("[*]");
-                        break;
-
-                    default:
-                        sb.Append(c);
-                        break;
-                }
-            }
-
-            dtOto.DefaultView.RowFilter =
-                tenCot + " LIKE '%" + sb.ToString() + "%'";
-
-            dgvOto.ClearSelection();
-
-            if (dgvOto.Rows.Count == 0)
-            {
-                MessageBox.Show("Không tìm thấy ô tô phù hợp!");
-            }
         }
 
         // Lấy thông tin từ dòng được chọn
@@ -447,8 +363,8 @@ namespace frmMenu
             cboNhaCungCap.Text =
                 dongDangChon["NhaCungCap"].ToString();
 
-            rtbMoTa.Text = dongDangChon["MoTa"].ToString();
 
+            cboChiNhanh.SelectedIndex = dongDangChon["MaChiNhanh"].ToString() == "CN01" ? 0 : 1;
             duongDanAnh = dongDangChon["HinhAnh"].ToString();
 
             HienThiAnh(duongDanAnh);
@@ -529,12 +445,13 @@ namespace frmMenu
             txtXuatXu.Clear();
             txtGiaNhap.Clear();
             txtGiaBan.Clear();
-            rtbMoTa.Clear();
+
 
             cboLoaiOto.SelectedIndex = -1;
             cboHangSX.SelectedIndex = -1;
             cboMauSac.SelectedIndex = -1;
             cboNhaCungCap.SelectedIndex = -1;
+            cboChiNhanh.SelectedIndex = -1;
 
             nudNamSX.Value = DateTime.Now.Year;
             nudSoLuong.Value = 0;
@@ -554,7 +471,7 @@ namespace frmMenu
         {
             LamMoiNhapLieu();
 
-            txtTimKiem.Clear();
+        
 
             dtOto.DefaultView.RowFilter = "";
 
@@ -565,7 +482,8 @@ namespace frmMenu
 
         private void btnLamMoi_Click(object sender, EventArgs e)
         {
-            LamMoi();
+            try { TaiDuLieu(); }
+            catch (Exception ex) { MessageBox.Show("Lỗi tải dữ liệu: " + ex.Message); }
         }
 
         // Thoát Form
@@ -635,7 +553,7 @@ namespace frmMenu
 
         private void panel1_Paint(object sender, PaintEventArgs e)
         {
-            
+
         }
         private void CanGiuaGiaoDien()
         {
@@ -656,10 +574,132 @@ namespace frmMenu
 
         private void btnThoat_Click_1(object sender, EventArgs e)
         {
-
+            btnThoat_Click(sender, e);
         }
 
         private void lblTimTheo_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label1_Click(object sender, EventArgs e)
+        {
+
+        }
+
+
+
+        private void label12_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cboChiNhanh_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void grpDanhSachOto_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cboNhaCungCap_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnChonAnh_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void nudSoLuong_ValueChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cboMauSac_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void cboHangSX_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label11_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label9_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label8_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label6_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label5_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label4_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label3_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void label2_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnSua_Click_1(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtGiaBan_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtGiaNhap_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtXuatXu_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void txtTenOto_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void lblTieuDe_Click(object sender, EventArgs e)
+        {
+
+        }
+
+        private void picOto_Click(object sender, EventArgs e)
         {
 
         }

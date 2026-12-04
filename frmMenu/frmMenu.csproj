@@ -46,23 +46,23 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Form1.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Form1.Designer.cs">
-      <DependentUpon>Form1.cs</DependentUpon>
-    </Compile>
     <Compile Include="frmQuanLyKhachHang.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="frmQuanLyKhachHang.Designer.cs">
       <DependentUpon>frmQuanLyKhachHang.cs</DependentUpon>
     </Compile>
-    <Compile Include="frmQuanLyOto.cs">
+    <Compile Include="frmQuanLyOtoHCM,.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Include="frmQuanLyOto.Designer.cs">
-      <DependentUpon>frmQuanLyOto.cs</DependentUpon>
+    <Compile Include="frmQuanLyOtoHCM,.Designer.cs">
+      <DependentUpon>frmQuanLyOtoHCM,.cs</DependentUpon>
+    </Compile>
+    <Compile Include="frmQuanLyOtoHN.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="frmQuanLyOtoHN.Designer.cs">
+      <DependentUpon>frmQuanLyOtoHN.cs</DependentUpon>
     </Compile>
     <Compile Include="frmDangKy.cs">
       <SubType>Form</SubType>
@@ -105,8 +105,11 @@
     <EmbeddedResource Include="frmQuanLyKhachHang.resx">
       <DependentUpon>frmQuanLyKhachHang.cs</DependentUpon>
     </EmbeddedResource>
-    <EmbeddedResource Include="frmQuanLyOto.resx">
-      <DependentUpon>frmQuanLyOto.cs</DependentUpon>
+    <EmbeddedResource Include="frmQuanLyOtoHCM,.resx">
+      <DependentUpon>frmQuanLyOtoHCM,.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="frmQuanLyOtoHN.resx">
+      <DependentUpon>frmQuanLyOtoHN.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="frmDangKy.resx">
       <DependentUpon>frmDangKy.cs</DependentUpon>

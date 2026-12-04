@@ -24,7 +24,7 @@ namespace frmMenu
         SqlDataAdapter da;
         DataTable dt;
 
-        string chuoikn = @"Data Source=HUNGGDAY\SQLEXPRESS;Initial Catalog=QuanLy;Integrated Security=True;";
+        string chuoikn = @"Data Source=localhost;Initial Catalog=QuanLy;Integrated Security=True";
 
         void ketnoi()
         {
@@ -175,6 +175,11 @@ namespace frmMenu
             this.Hide();
             frmMenu frm = new frmMenu();
             frm.ShowDialog();
+        }
+
+        private void panel1_Paint(object sender, PaintEventArgs e)
+        {
+
         }
     }
 }

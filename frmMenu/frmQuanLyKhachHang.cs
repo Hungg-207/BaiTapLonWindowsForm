@@ -256,5 +256,15 @@ namespace frmMenu
             txtCapBac.Clear();
             frmQuanLyKhachHang_Load(this, EventArgs.Empty);
         }
+
+        private void grbQuanLy_Enter(object sender, EventArgs e)
+        {
+
+        }
+
+        private void dataDskh_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
     }
 }
