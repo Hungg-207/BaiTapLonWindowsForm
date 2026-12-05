@@ -315,3 +315,222 @@ INSERT INTO ChiTietHoaDon (MaHoaDon, MaHang, SoLuong, DonGiaBan) VALUES
 ('HD19', 'HH19', 3, 65000),
 ('HD20', 'HH20', 3, 70000);
 GO
+
+
+--QUAN LY O TO
+CREATE TABLE ChiNhanh
+(
+    MaChiNhanh VARCHAR(10) PRIMARY KEY,
+    TenChiNhanh NVARCHAR(100) NOT NULL,
+    DiaChi NVARCHAR(200)
+);
+GO
+
+INSERT INTO ChiNhanh
+VALUES
+('CN01', N'Chi nhánh Hà Nội', N'Hà Nội'),
+('CN02', N'Chi nhánh TP HCM', N'TP Hồ Chí Minh');
+GO
+
+CREATE TABLE Oto
+(
+    MaOto VARCHAR(10) NOT NULL,
+    TenOto NVARCHAR(100) NOT NULL,
+    LoaiOto NVARCHAR(50) NOT NULL,
+    HangSX NVARCHAR(50) NOT NULL,
+
+    NamSX INT CHECK (NamSX >= 1900),
+
+    XuatXu NVARCHAR(50),
+    MauSac NVARCHAR(30) NOT NULL,
+
+    GiaNhap DECIMAL(18,2) NOT NULL
+        CHECK (GiaNhap > 0),
+
+    GiaBan DECIMAL(18,2) NOT NULL
+        CHECK (GiaBan > 0),
+
+    SoLuong INT NOT NULL DEFAULT 0
+        CHECK (SoLuong >= 0),
+
+    NhaCungCap NVARCHAR(100) NOT NULL,
+    MoTa NVARCHAR(500),
+    HinhAnh NVARCHAR(500),
+
+    MaChiNhanh VARCHAR(10) NOT NULL,
+
+    CONSTRAINT PK_Oto
+        PRIMARY KEY (MaOto, MaChiNhanh),
+
+    CONSTRAINT FK_Oto_ChiNhanh
+        FOREIGN KEY (MaChiNhanh)
+        REFERENCES ChiNhanh(MaChiNhanh)
+);
+GO
+
+INSERT INTO Oto
+(
+    MaOto, TenOto, LoaiOto, HangSX,
+    NamSX, XuatXu, MauSac,
+    GiaNhap, GiaBan, SoLuong,
+    NhaCungCap, MoTa, HinhAnh, MaChiNhanh
+)
+VALUES
+(
+    'OT001', N'Toyota Camry', N'Sedan', N'Toyota',
+    2026, N'Nhật Bản', N'Trắng',
+    1000000000, 1220000000, 5,
+    N'Toyota Việt Nam', N'Xe sedan 5 chỗ',
+    NULL, 'CN01'
+),
+(
+    'OT002', N'Ford Ranger', N'Pickup', N'Ford',
+    2026, N'Thái Lan', N'Đen',
+    700000000, 850000000, 8,
+    N'Ford Việt Nam', N'Xe bán tải',
+    NULL, 'CN01'
+),
+(
+    'OT003', N'Hyundai Tucson', N'SUV', N'Hyundai',
+    2026, N'Hàn Quốc', N'Xám',
+    800000000, 920000000, 4,
+    N'Hyundai Thành Công', N'Xe SUV 5 chỗ',
+    NULL, 'CN01'
+),
+(
+    'OT001', N'Toyota Camry', N'Sedan', N'Toyota',
+    2026, N'Nhật Bản', N'Trắng',
+    1000000000, 1220000000, 8,
+    N'Toyota Việt Nam', N'Xe sedan 5 chỗ',
+    NULL, 'CN02'
+),
+(
+    'OT004', N'Honda City', N'Sedan', N'Honda',
+    2026, N'Thái Lan', N'Đỏ',
+    450000000, 560000000, 6,
+    N'Honda Việt Nam', N'Xe sedan 5 chỗ',
+    NULL, 'CN02'
+),
+(
+    'OT005', N'VinFast VF 8', N'SUV', N'VinFast',
+    2026, N'Việt Nam', N'Xanh dương',
+    900000000, 1050000000, 3,
+    N'VinFast', N'Xe ô tô điện',
+    NULL, 'CN02'
+);
+GO
+
+SELECT * FROM Oto;
+
+
+
+
+
+INSERT INTO Oto
+(
+    MaOto, TenOto, LoaiOto, HangSX,
+    NamSX, XuatXu, MauSac,
+    GiaNhap, GiaBan, SoLuong,
+    NhaCungCap, MoTa, HinhAnh, MaChiNhanh
+)
+VALUES
+
+-- CHI NHANH HA NOI
+
+('OT006', N'Mazda CX-5', N'SUV', N'Mazda',
+2025, N'Nhật Bản', N'Đỏ',
+700000000, 850000000, 7,
+N'THACO Auto', N'Xe SUV 5 chỗ', NULL, 'CN01'),
+
+('OT007', N'Kia Carnival', N'MPV', N'Kia',
+2026, N'Hàn Quốc', N'Đen',
+1100000000, 1350000000, 4,
+N'THACO Auto', N'Xe đa dụng gia đình', NULL, 'CN01'),
+
+('OT008', N'Toyota Vios', N'Sedan', N'Toyota',
+2025, N'Việt Nam', N'Bạc',
+400000000, 490000000, 12,
+N'Toyota Việt Nam', N'Xe sedan phổ thông', NULL, 'CN01'),
+
+('OT009', N'Ford Everest', N'SUV', N'Ford',
+2026, N'Thái Lan', N'Trắng',
+1150000000, 1390000000, 5,
+N'Ford Việt Nam', N'Xe SUV 7 chỗ', NULL, 'CN01'),
+
+('OT010', N'Hyundai Grand i10', N'Hatchback', N'Hyundai',
+2025, N'Việt Nam', N'Xanh dương',
+300000000, 380000000, 10,
+N'Hyundai Thành Công', N'Xe đô thị cỡ nhỏ', NULL, 'CN01'),
+
+('OT011', N'Toyota Fortuner', N'SUV', N'Toyota',
+2026, N'Indonesia', N'Đen',
+950000000, 1150000000, 6,
+N'Toyota Việt Nam', N'Xe SUV 7 chỗ', NULL, 'CN01'),
+
+('OT012', N'Honda CR-V', N'SUV', N'Honda',
+2026, N'Thái Lan', N'Trắng',
+950000000, 1180000000, 5,
+N'Honda Việt Nam', N'Xe SUV gia đình', NULL, 'CN01'),
+
+-- CHI NHANH TP HCM
+
+('OT013', N'Mazda 3', N'Sedan', N'Mazda',
+2025, N'Nhật Bản', N'Đỏ',
+550000000, 680000000, 8,
+N'THACO Auto', N'Xe sedan 5 chỗ', NULL, 'CN02'),
+
+('OT014', N'Kia Morning', N'Hatchback', N'Kia',
+2025, N'Việt Nam', N'Vàng',
+290000000, 360000000, 9,
+N'THACO Auto', N'Xe đô thị 5 chỗ', NULL, 'CN02'),
+
+('OT015', N'VinFast VF 9', N'SUV', N'VinFast',
+2026, N'Việt Nam', N'Đen',
+1250000000, 1500000000, 4,
+N'VinFast', N'Xe SUV điện cao cấp', NULL, 'CN02'),
+
+('OT016', N'Hyundai Santa Fe', N'SUV', N'Hyundai',
+2026, N'Hàn Quốc', N'Xám',
+1000000000, 1250000000, 6,
+N'Hyundai Thành Công', N'Xe SUV gia đình', NULL, 'CN02'),
+
+('OT017', N'Toyota Corolla Cross', N'Crossover', N'Toyota',
+2025, N'Thái Lan', N'Trắng',
+700000000, 850000000, 7,
+N'Toyota Việt Nam', N'Xe crossover 5 chỗ', NULL, 'CN02'),
+
+('OT018', N'Ford Territory', N'SUV', N'Ford',
+2026, N'Việt Nam', N'Xanh dương',
+650000000, 800000000, 8,
+N'Ford Việt Nam', N'Xe SUV 5 chỗ', NULL, 'CN02'),
+
+('OT019', N'Kia K3', N'Sedan', N'Kia',
+2025, N'Việt Nam', N'Bạc',
+480000000, 600000000, 10,
+N'THACO Auto', N'Xe sedan 5 chỗ', NULL, 'CN02');
+
+GO
+
+SELECT * FROM Oto
+
+ALTER TABLE Oto
+DROP COLUMN MoTa;
+GO
+
+SELECT
+    Oto.MaOto,
+    Oto.TenOto,
+    Oto.LoaiOto,
+    Oto.HangSX,
+    Oto.NamSX,
+    Oto.XuatXu,
+    Oto.MauSac,
+    Oto.GiaNhap,
+    Oto.GiaBan,
+    Oto.SoLuong,
+    Oto.NhaCungCap,
+    ChiNhanh.TenChiNhanh AS ChiNhanh,
+    Oto.HinhAnh
+FROM Oto
+INNER JOIN ChiNhanh
+ON Oto.MaChiNhanh = ChiNhanh.MaChiNhanh;
