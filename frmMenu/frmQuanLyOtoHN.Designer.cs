@@ -32,7 +32,6 @@
             this.cboChiNhanh = new System.Windows.Forms.ComboBox();
             this.lblChiNhanh = new System.Windows.Forms.Label();
             this.cboNhaCungCap = new System.Windows.Forms.ComboBox();
-            this.btnChonAnh = new System.Windows.Forms.Button();
             this.nudSoLuong = new System.Windows.Forms.NumericUpDown();
             this.cboMauSac = new System.Windows.Forms.ComboBox();
             this.nudNamSX = new System.Windows.Forms.NumericUpDown();
@@ -76,14 +75,12 @@
             this.colSoLuong = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.colNhaCungCap = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.pnlMain = new System.Windows.Forms.Panel();
-            this.picOto = new System.Windows.Forms.PictureBox();
             this.grpThongTinOto.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.nudSoLuong)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.nudNamSX)).BeginInit();
             this.grpDanhSachOto.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvOto)).BeginInit();
             this.pnlMain.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picOto)).BeginInit();
             this.SuspendLayout();
             // 
             // grpThongTinOto
@@ -94,8 +91,6 @@
             this.grpThongTinOto.Controls.Add(this.cboChiNhanh);
             this.grpThongTinOto.Controls.Add(this.lblChiNhanh);
             this.grpThongTinOto.Controls.Add(this.cboNhaCungCap);
-            this.grpThongTinOto.Controls.Add(this.btnChonAnh);
-            this.grpThongTinOto.Controls.Add(this.picOto);
             this.grpThongTinOto.Controls.Add(this.nudSoLuong);
             this.grpThongTinOto.Controls.Add(this.cboMauSac);
             this.grpThongTinOto.Controls.Add(this.nudNamSX);
@@ -123,11 +118,11 @@
             this.grpThongTinOto.Controls.Add(this.txtTenOto);
             this.grpThongTinOto.Controls.Add(this.txtMaOto);
             this.grpThongTinOto.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.grpThongTinOto.Location = new System.Drawing.Point(4, 51);
-            this.grpThongTinOto.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.grpThongTinOto.Location = new System.Drawing.Point(3, 41);
+            this.grpThongTinOto.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.grpThongTinOto.Name = "grpThongTinOto";
-            this.grpThongTinOto.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.grpThongTinOto.Size = new System.Drawing.Size(1640, 450);
+            this.grpThongTinOto.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.grpThongTinOto.Size = new System.Drawing.Size(1230, 366);
             this.grpThongTinOto.TabIndex = 0;
             this.grpThongTinOto.TabStop = false;
             this.grpThongTinOto.Text = "Thông tin ô tô";
@@ -139,18 +134,20 @@
             this.cboChiNhanh.Items.AddRange(new object[] {
             "Hà Nội",
             "Hồ Chí Minh"});
-            this.cboChiNhanh.Location = new System.Drawing.Point(885, 331);
+            this.cboChiNhanh.Location = new System.Drawing.Point(806, 263);
+            this.cboChiNhanh.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cboChiNhanh.Name = "cboChiNhanh";
-            this.cboChiNhanh.Size = new System.Drawing.Size(252, 28);
+            this.cboChiNhanh.Size = new System.Drawing.Size(190, 26);
             this.cboChiNhanh.TabIndex = 39;
             this.cboChiNhanh.SelectedIndexChanged += new System.EventHandler(this.cboChiNhanh_SelectedIndexChanged);
             // 
             // lblChiNhanh
             // 
             this.lblChiNhanh.AutoSize = true;
-            this.lblChiNhanh.Location = new System.Drawing.Point(774, 340);
+            this.lblChiNhanh.Location = new System.Drawing.Point(722, 270);
+            this.lblChiNhanh.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblChiNhanh.Name = "lblChiNhanh";
-            this.lblChiNhanh.Size = new System.Drawing.Size(89, 20);
+            this.lblChiNhanh.Size = new System.Drawing.Size(78, 18);
             this.lblChiNhanh.TabIndex = 38;
             this.lblChiNhanh.Text = "Chi nhánh:";
             this.lblChiNhanh.Click += new System.EventHandler(this.label1_Click);
@@ -165,30 +162,19 @@
             "Hyundai Thành Công",
             "THACO Auto",
             "VinFast"});
-            this.cboNhaCungCap.Location = new System.Drawing.Point(885, 276);
-            this.cboNhaCungCap.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cboNhaCungCap.Location = new System.Drawing.Point(806, 218);
+            this.cboNhaCungCap.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cboNhaCungCap.Name = "cboNhaCungCap";
-            this.cboNhaCungCap.Size = new System.Drawing.Size(252, 28);
+            this.cboNhaCungCap.Size = new System.Drawing.Size(190, 26);
             this.cboNhaCungCap.TabIndex = 37;
             this.cboNhaCungCap.SelectedIndexChanged += new System.EventHandler(this.cboNhaCungCap_SelectedIndexChanged);
             // 
-            // btnChonAnh
-            // 
-            this.btnChonAnh.Location = new System.Drawing.Point(1401, 340);
-            this.btnChonAnh.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.btnChonAnh.Name = "btnChonAnh";
-            this.btnChonAnh.Size = new System.Drawing.Size(156, 28);
-            this.btnChonAnh.TabIndex = 36;
-            this.btnChonAnh.Text = "Chọn ảnh";
-            this.btnChonAnh.UseVisualStyleBackColor = true;
-            this.btnChonAnh.Click += new System.EventHandler(this.btnChonAnh_Click_1);
-            // 
             // nudSoLuong
             // 
-            this.nudSoLuong.Location = new System.Drawing.Point(885, 222);
-            this.nudSoLuong.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.nudSoLuong.Location = new System.Drawing.Point(806, 174);
+            this.nudSoLuong.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.nudSoLuong.Name = "nudSoLuong";
-            this.nudSoLuong.Size = new System.Drawing.Size(252, 26);
+            this.nudSoLuong.Size = new System.Drawing.Size(189, 24);
             this.nudSoLuong.TabIndex = 33;
             this.nudSoLuong.ValueChanged += new System.EventHandler(this.nudSoLuong_ValueChanged);
             // 
@@ -205,19 +191,19 @@
             "Xanh lá",
             "Nâu",
             "Vàng"});
-            this.cboMauSac.Location = new System.Drawing.Point(885, 66);
-            this.cboMauSac.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cboMauSac.Location = new System.Drawing.Point(806, 48);
+            this.cboMauSac.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cboMauSac.Name = "cboMauSac";
-            this.cboMauSac.Size = new System.Drawing.Size(252, 28);
+            this.cboMauSac.Size = new System.Drawing.Size(190, 26);
             this.cboMauSac.TabIndex = 32;
             this.cboMauSac.SelectedIndexChanged += new System.EventHandler(this.cboMauSac_SelectedIndexChanged);
             // 
             // nudNamSX
             // 
-            this.nudNamSX.Location = new System.Drawing.Point(331, 277);
-            this.nudNamSX.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.nudNamSX.Location = new System.Drawing.Point(390, 219);
+            this.nudNamSX.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.nudNamSX.Name = "nudNamSX";
-            this.nudNamSX.Size = new System.Drawing.Size(252, 26);
+            this.nudNamSX.Size = new System.Drawing.Size(189, 24);
             this.nudNamSX.TabIndex = 31;
             this.nudNamSX.ValueChanged += new System.EventHandler(this.numericUpDown1_ValueChanged);
             // 
@@ -237,10 +223,10 @@
             "Audi",
             "VinFast",
             "Nissan"});
-            this.cboHangSX.Location = new System.Drawing.Point(331, 220);
-            this.cboHangSX.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cboHangSX.Location = new System.Drawing.Point(390, 173);
+            this.cboHangSX.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cboHangSX.Name = "cboHangSX";
-            this.cboHangSX.Size = new System.Drawing.Size(252, 28);
+            this.cboHangSX.Size = new System.Drawing.Size(190, 26);
             this.cboHangSX.TabIndex = 30;
             this.cboHangSX.SelectedIndexChanged += new System.EventHandler(this.cboHangSX_SelectedIndexChanged);
             // 
@@ -256,19 +242,20 @@
             "Pickup",
             "Coupe",
             "Convertible"});
-            this.cboLoaiOto.Location = new System.Drawing.Point(331, 167);
-            this.cboLoaiOto.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.cboLoaiOto.Location = new System.Drawing.Point(390, 130);
+            this.cboLoaiOto.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.cboLoaiOto.Name = "cboLoaiOto";
-            this.cboLoaiOto.Size = new System.Drawing.Size(252, 28);
+            this.cboLoaiOto.Size = new System.Drawing.Size(190, 26);
             this.cboLoaiOto.TabIndex = 29;
             this.cboLoaiOto.SelectedIndexChanged += new System.EventHandler(this.cboLoaiOto_SelectedIndexChanged);
             // 
             // label11
             // 
             this.label11.AutoSize = true;
-            this.label11.Location = new System.Drawing.Point(747, 284);
+            this.label11.Location = new System.Drawing.Point(702, 225);
+            this.label11.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(117, 20);
+            this.label11.Size = new System.Drawing.Size(103, 18);
             this.label11.TabIndex = 27;
             this.label11.Text = "Nhà cung cấp:\t";
             this.label11.Click += new System.EventHandler(this.label11_Click);
@@ -276,9 +263,10 @@
             // label10
             // 
             this.label10.AutoSize = true;
-            this.label10.Location = new System.Drawing.Point(785, 224);
+            this.label10.Location = new System.Drawing.Point(731, 176);
+            this.label10.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(79, 20);
+            this.label10.Size = new System.Drawing.Size(71, 18);
             this.label10.TabIndex = 26;
             this.label10.Text = "Số lượng:";
             this.label10.Click += new System.EventHandler(this.label10_Click);
@@ -286,9 +274,10 @@
             // label9
             // 
             this.label9.AutoSize = true;
-            this.label9.Location = new System.Drawing.Point(796, 177);
+            this.label9.Location = new System.Drawing.Point(739, 138);
+            this.label9.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(72, 20);
+            this.label9.Size = new System.Drawing.Size(63, 18);
             this.label9.TabIndex = 25;
             this.label9.Text = "Giá bán:";
             this.label9.Click += new System.EventHandler(this.label9_Click);
@@ -296,9 +285,10 @@
             // label8
             // 
             this.label8.AutoSize = true;
-            this.label8.Location = new System.Drawing.Point(785, 118);
+            this.label8.Location = new System.Drawing.Point(731, 90);
+            this.label8.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(81, 20);
+            this.label8.Size = new System.Drawing.Size(71, 18);
             this.label8.TabIndex = 24;
             this.label8.Text = "Giá nhập:";
             this.label8.Click += new System.EventHandler(this.label8_Click);
@@ -306,9 +296,10 @@
             // label7
             // 
             this.label7.AutoSize = true;
-            this.label7.Location = new System.Drawing.Point(785, 70);
+            this.label7.Location = new System.Drawing.Point(731, 51);
+            this.label7.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(78, 20);
+            this.label7.Size = new System.Drawing.Size(69, 18);
             this.label7.TabIndex = 23;
             this.label7.Text = "Màu sắc:";
             this.label7.Click += new System.EventHandler(this.label7_Click);
@@ -316,9 +307,10 @@
             // label6
             // 
             this.label6.AutoSize = true;
-            this.label6.Location = new System.Drawing.Point(236, 346);
+            this.label6.Location = new System.Drawing.Point(319, 275);
+            this.label6.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(70, 20);
+            this.label6.Size = new System.Drawing.Size(61, 18);
             this.label6.TabIndex = 22;
             this.label6.Text = "Xuất xứ:";
             this.label6.Click += new System.EventHandler(this.label6_Click);
@@ -326,9 +318,10 @@
             // label5
             // 
             this.label5.AutoSize = true;
-            this.label5.Location = new System.Drawing.Point(188, 279);
+            this.label5.Location = new System.Drawing.Point(283, 221);
+            this.label5.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(117, 20);
+            this.label5.Size = new System.Drawing.Size(103, 18);
             this.label5.TabIndex = 21;
             this.label5.Text = "Năm sản xuất:";
             this.label5.Click += new System.EventHandler(this.label5_Click);
@@ -336,9 +329,10 @@
             // label4
             // 
             this.label4.AutoSize = true;
-            this.label4.Location = new System.Drawing.Point(188, 224);
+            this.label4.Location = new System.Drawing.Point(283, 176);
+            this.label4.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(122, 20);
+            this.label4.Size = new System.Drawing.Size(106, 18);
             this.label4.TabIndex = 20;
             this.label4.Text = "Hãng sản xuất:\t";
             this.label4.Click += new System.EventHandler(this.label4_Click);
@@ -347,9 +341,10 @@
             // 
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label3.Location = new System.Drawing.Point(232, 172);
+            this.label3.Location = new System.Drawing.Point(316, 134);
+            this.label3.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(79, 20);
+            this.label3.Size = new System.Drawing.Size(70, 18);
             this.label3.TabIndex = 19;
             this.label3.Text = "Loại ô tô:";
             this.label3.Click += new System.EventHandler(this.label3_Click);
@@ -358,9 +353,10 @@
             // 
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.label2.Location = new System.Drawing.Point(236, 114);
+            this.label2.Location = new System.Drawing.Point(319, 87);
+            this.label2.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(75, 20);
+            this.label2.Size = new System.Drawing.Size(67, 18);
             this.label2.TabIndex = 18;
             this.label2.Text = "Tên ô tô:";
             this.label2.Click += new System.EventHandler(this.label2_Click);
@@ -369,19 +365,20 @@
             // 
             this.lbl1.AutoSize = true;
             this.lbl1.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
-            this.lbl1.Location = new System.Drawing.Point(241, 70);
+            this.lbl1.Location = new System.Drawing.Point(323, 51);
+            this.lbl1.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lbl1.Name = "lbl1";
-            this.lbl1.Size = new System.Drawing.Size(70, 20);
+            this.lbl1.Size = new System.Drawing.Size(63, 18);
             this.lbl1.TabIndex = 17;
             this.lbl1.Text = "Mã ô tô:";
             this.lbl1.Click += new System.EventHandler(this.lbl1_Click);
             // 
             // btnThoat
             // 
-            this.btnThoat.Location = new System.Drawing.Point(1152, 409);
-            this.btnThoat.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnThoat.Location = new System.Drawing.Point(888, 324);
+            this.btnThoat.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnThoat.Name = "btnThoat";
-            this.btnThoat.Size = new System.Drawing.Size(156, 28);
+            this.btnThoat.Size = new System.Drawing.Size(117, 23);
             this.btnThoat.TabIndex = 16;
             this.btnThoat.Text = "Thoát";
             this.btnThoat.UseVisualStyleBackColor = true;
@@ -389,10 +386,10 @@
             // 
             // btnLamMoi
             // 
-            this.btnLamMoi.Location = new System.Drawing.Point(941, 409);
-            this.btnLamMoi.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnLamMoi.Location = new System.Drawing.Point(730, 324);
+            this.btnLamMoi.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnLamMoi.Name = "btnLamMoi";
-            this.btnLamMoi.Size = new System.Drawing.Size(156, 28);
+            this.btnLamMoi.Size = new System.Drawing.Size(117, 23);
             this.btnLamMoi.TabIndex = 15;
             this.btnLamMoi.Text = "Làm mới";
             this.btnLamMoi.UseVisualStyleBackColor = true;
@@ -400,10 +397,10 @@
             // 
             // btnXoa
             // 
-            this.btnXoa.Location = new System.Drawing.Point(739, 409);
-            this.btnXoa.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnXoa.Location = new System.Drawing.Point(578, 324);
+            this.btnXoa.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnXoa.Name = "btnXoa";
-            this.btnXoa.Size = new System.Drawing.Size(156, 28);
+            this.btnXoa.Size = new System.Drawing.Size(117, 23);
             this.btnXoa.TabIndex = 14;
             this.btnXoa.Text = "Xóa";
             this.btnXoa.UseVisualStyleBackColor = true;
@@ -411,10 +408,10 @@
             // 
             // btnSua
             // 
-            this.btnSua.Location = new System.Drawing.Point(533, 409);
-            this.btnSua.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnSua.Location = new System.Drawing.Point(424, 324);
+            this.btnSua.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnSua.Name = "btnSua";
-            this.btnSua.Size = new System.Drawing.Size(156, 28);
+            this.btnSua.Size = new System.Drawing.Size(117, 23);
             this.btnSua.TabIndex = 13;
             this.btnSua.Text = "Sửa ";
             this.btnSua.UseVisualStyleBackColor = true;
@@ -422,10 +419,10 @@
             // 
             // btnThem
             // 
-            this.btnThem.Location = new System.Drawing.Point(329, 409);
-            this.btnThem.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.btnThem.Location = new System.Drawing.Point(271, 324);
+            this.btnThem.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.btnThem.Name = "btnThem";
-            this.btnThem.Size = new System.Drawing.Size(156, 28);
+            this.btnThem.Size = new System.Drawing.Size(117, 23);
             this.btnThem.TabIndex = 12;
             this.btnThem.Text = "Thêm ";
             this.btnThem.UseVisualStyleBackColor = true;
@@ -433,46 +430,46 @@
             // 
             // txtGiaBan
             // 
-            this.txtGiaBan.Location = new System.Drawing.Point(885, 169);
-            this.txtGiaBan.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtGiaBan.Location = new System.Drawing.Point(806, 131);
+            this.txtGiaBan.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtGiaBan.Name = "txtGiaBan";
-            this.txtGiaBan.Size = new System.Drawing.Size(252, 26);
+            this.txtGiaBan.Size = new System.Drawing.Size(190, 24);
             this.txtGiaBan.TabIndex = 8;
             this.txtGiaBan.TextChanged += new System.EventHandler(this.txtGiaBan_TextChanged);
             // 
             // txtGiaNhap
             // 
-            this.txtGiaNhap.Location = new System.Drawing.Point(885, 114);
-            this.txtGiaNhap.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtGiaNhap.Location = new System.Drawing.Point(806, 87);
+            this.txtGiaNhap.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtGiaNhap.Name = "txtGiaNhap";
-            this.txtGiaNhap.Size = new System.Drawing.Size(252, 26);
+            this.txtGiaNhap.Size = new System.Drawing.Size(190, 24);
             this.txtGiaNhap.TabIndex = 7;
             this.txtGiaNhap.TextChanged += new System.EventHandler(this.txtGiaNhap_TextChanged);
             // 
             // txtXuatXu
             // 
-            this.txtXuatXu.Location = new System.Drawing.Point(331, 340);
-            this.txtXuatXu.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtXuatXu.Location = new System.Drawing.Point(390, 270);
+            this.txtXuatXu.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtXuatXu.Name = "txtXuatXu";
-            this.txtXuatXu.Size = new System.Drawing.Size(252, 26);
+            this.txtXuatXu.Size = new System.Drawing.Size(190, 24);
             this.txtXuatXu.TabIndex = 5;
             this.txtXuatXu.TextChanged += new System.EventHandler(this.txtXuatXu_TextChanged);
             // 
             // txtTenOto
             // 
-            this.txtTenOto.Location = new System.Drawing.Point(331, 111);
-            this.txtTenOto.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtTenOto.Location = new System.Drawing.Point(390, 84);
+            this.txtTenOto.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtTenOto.Name = "txtTenOto";
-            this.txtTenOto.Size = new System.Drawing.Size(252, 26);
+            this.txtTenOto.Size = new System.Drawing.Size(190, 24);
             this.txtTenOto.TabIndex = 1;
             this.txtTenOto.TextChanged += new System.EventHandler(this.txtTenOto_TextChanged);
             // 
             // txtMaOto
             // 
-            this.txtMaOto.Location = new System.Drawing.Point(331, 66);
-            this.txtMaOto.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.txtMaOto.Location = new System.Drawing.Point(390, 48);
+            this.txtMaOto.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.txtMaOto.Name = "txtMaOto";
-            this.txtMaOto.Size = new System.Drawing.Size(252, 26);
+            this.txtMaOto.Size = new System.Drawing.Size(190, 24);
             this.txtMaOto.TabIndex = 0;
             this.txtMaOto.TextChanged += new System.EventHandler(this.txtMaOto_TextChanged);
             // 
@@ -481,9 +478,10 @@
             this.lblTieuDe.AutoSize = true;
             this.lblTieuDe.Font = new System.Drawing.Font("Microsoft Sans Serif", 19.8F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblTieuDe.ForeColor = System.Drawing.Color.Red;
-            this.lblTieuDe.Location = new System.Drawing.Point(705, 11);
+            this.lblTieuDe.Location = new System.Drawing.Point(529, 9);
+            this.lblTieuDe.Margin = new System.Windows.Forms.Padding(2, 0, 2, 0);
             this.lblTieuDe.Name = "lblTieuDe";
-            this.lblTieuDe.Size = new System.Drawing.Size(264, 38);
+            this.lblTieuDe.Size = new System.Drawing.Size(237, 36);
             this.lblTieuDe.TabIndex = 18;
             this.lblTieuDe.Text = "QUẢN LÝ Ô TÔ";
             this.lblTieuDe.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -491,17 +489,14 @@
             // 
             // grpDanhSachOto
             // 
-            this.grpDanhSachOto.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) 
-            | System.Windows.Forms.AnchorStyles.Left) 
-            | System.Windows.Forms.AnchorStyles.Right)));
             this.grpDanhSachOto.Controls.Add(this.dgvOto);
             this.grpDanhSachOto.Font = new System.Drawing.Font("Microsoft Sans Serif", 10F);
             this.grpDanhSachOto.ImeMode = System.Windows.Forms.ImeMode.On;
-            this.grpDanhSachOto.Location = new System.Drawing.Point(4, 539);
-            this.grpDanhSachOto.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.grpDanhSachOto.Location = new System.Drawing.Point(3, 438);
+            this.grpDanhSachOto.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.grpDanhSachOto.Name = "grpDanhSachOto";
-            this.grpDanhSachOto.Padding = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.grpDanhSachOto.Size = new System.Drawing.Size(1684, 359);
+            this.grpDanhSachOto.Padding = new System.Windows.Forms.Padding(2, 2, 2, 2);
+            this.grpDanhSachOto.Size = new System.Drawing.Size(1263, 423);
             this.grpDanhSachOto.TabIndex = 19;
             this.grpDanhSachOto.TabStop = false;
             this.grpDanhSachOto.Text = "Danh sách ô tô";
@@ -528,8 +523,8 @@
             this.colSoLuong,
             this.colNhaCungCap});
             this.dgvOto.Dock = System.Windows.Forms.DockStyle.Fill;
-            this.dgvOto.Location = new System.Drawing.Point(3, 21);
-            this.dgvOto.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.dgvOto.Location = new System.Drawing.Point(2, 19);
+            this.dgvOto.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.dgvOto.MultiSelect = false;
             this.dgvOto.Name = "dgvOto";
             this.dgvOto.ReadOnly = true;
@@ -537,7 +532,7 @@
             this.dgvOto.RowHeadersWidth = 51;
             this.dgvOto.RowTemplate.Height = 24;
             this.dgvOto.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvOto.Size = new System.Drawing.Size(1678, 336);
+            this.dgvOto.Size = new System.Drawing.Size(1259, 402);
             this.dgvOto.TabIndex = 0;
             this.dgvOto.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvOto_CellContentClick);
             // 
@@ -638,31 +633,21 @@
             this.pnlMain.Controls.Add(this.grpThongTinOto);
             this.pnlMain.Controls.Add(this.grpDanhSachOto);
             this.pnlMain.Controls.Add(this.lblTieuDe);
-            this.pnlMain.Location = new System.Drawing.Point(-3, -2);
-            this.pnlMain.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.pnlMain.Location = new System.Drawing.Point(-2, -2);
+            this.pnlMain.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.pnlMain.Name = "pnlMain";
-            this.pnlMain.Size = new System.Drawing.Size(1723, 1102);
+            this.pnlMain.Size = new System.Drawing.Size(1292, 895);
             this.pnlMain.TabIndex = 20;
             this.pnlMain.Paint += new System.Windows.Forms.PaintEventHandler(this.panel1_Paint);
             this.pnlMain.Resize += new System.EventHandler(this.pnlMain_Resize);
             // 
-            // picOto
-            // 
-            this.picOto.Location = new System.Drawing.Point(1333, 25);
-            this.picOto.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
-            this.picOto.Name = "picOto";
-            this.picOto.Size = new System.Drawing.Size(275, 292);
-            this.picOto.TabIndex = 35;
-            this.picOto.TabStop = false;
-            this.picOto.Click += new System.EventHandler(this.picOto_Click);
-            // 
             // frmQuanLyOtoHN
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(1697, 1055);
+            this.ClientSize = new System.Drawing.Size(1273, 857);
             this.Controls.Add(this.pnlMain);
-            this.Margin = new System.Windows.Forms.Padding(3, 2, 3, 2);
+            this.Margin = new System.Windows.Forms.Padding(2, 2, 2, 2);
             this.Name = "frmQuanLyOtoHN";
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "Quản lý ô tô chi nhánh Hà Nội";
@@ -676,7 +661,6 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvOto)).EndInit();
             this.pnlMain.ResumeLayout(false);
             this.pnlMain.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.picOto)).EndInit();
             this.ResumeLayout(false);
             this.PerformLayout();
 
@@ -712,8 +696,6 @@
         private System.Windows.Forms.ComboBox cboHangSX;
         private System.Windows.Forms.ComboBox cboLoaiOto;
         private System.Windows.Forms.NumericUpDown nudSoLuong;
-        private System.Windows.Forms.Button btnChonAnh;
-        private System.Windows.Forms.PictureBox picOto;
         private System.Windows.Forms.GroupBox grpDanhSachOto;
         private System.Windows.Forms.DataGridView dgvOto;
         private System.Windows.Forms.ComboBox cboNhaCungCap;
