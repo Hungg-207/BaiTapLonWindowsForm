@@ -27,8 +27,7 @@ namespace frmMenu
         }
         private void thốngKêBáoCáoToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            this.Hide();
-            frmThongKeBaoCao frm = new frmThongKeBaoCao();
+            frmThongKe frm = new frmThongKe();
             frm.ShowDialog();
         }
 
